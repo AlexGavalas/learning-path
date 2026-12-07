@@ -1,14 +1,12 @@
 import 'dotenv/config';
-import matter from 'gray-matter';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import ora from 'ora';
 
 import { turso } from '~lib/turso';
-import type { NoteFrontmatter } from '~types/notes';
 
-import { formatMarkdownLine, toISOString } from './helpers';
 import { logger } from './logger';
+import { replaceNoteIndex } from './note-index';
 
 const NOTES_DIR = path.join(process.cwd(), 'src/content/notes');
 
@@ -27,50 +25,10 @@ const indexDocs = async (): Promise<void> => {
             'utf-8',
         );
 
-        const { content, data } = matter(fileContents) as unknown as {
-            content: string;
-            data: NoteFrontmatter;
-        };
-
-        if (data.published === false) {
-            logger.debug(`Skipping ${filename} as it is not published yet ...`);
-
-            continue;
-        }
-
-        const parsedContents = content
-            .split('\n')
-            .filter(Boolean)
-            .filter((line) => line !== '---' && !/^#+\s/u.test(line))
-            .map(formatMarkdownLine);
-
-        const fname = filename.replace(/\.mdx$/u, '');
-        const created = toISOString(data.created);
-        const updated = toISOString(data.updated);
-
-        const values = parsedContents.map((line) => ({
-            created,
-            filename: fname,
-            line,
-            title: data.title,
-            updated,
-        }));
-
         spinner.text = `Indexing contents of ${filename} ...`;
         spinner.start();
 
-        const batchStatements = values.map((value) => ({
-            args: [
-                value.title,
-                value.line,
-                value.filename,
-                value.created,
-                value.updated,
-            ],
-            sql: 'INSERT INTO notes_fts (title, line, filename, created, updated) VALUES (?, ?, ?, ?, ?)',
-        }));
-
-        await turso.batch(batchStatements, 'write');
+        await replaceNoteIndex(turso, filename, fileContents);
 
         spinner.succeed(`Indexed contents of ${filename}`);
     }
