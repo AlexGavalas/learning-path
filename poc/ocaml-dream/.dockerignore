@@ -17,3 +17,6 @@
 !*.opam
 !*.opam.locked
 !configure-apt.sh
+!server.dune
+!Dockerfile
+!toolchain-fingerprint.sh

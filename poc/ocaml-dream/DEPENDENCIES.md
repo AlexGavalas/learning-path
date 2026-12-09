@@ -22,7 +22,8 @@ This compiler compatibility dependency is included in all transitive locks.
 
 ## What is frozen
 
-- `learning_path_poc.opam.locked` fixes the application/compiler dependency closure.
+- `learning_path_poc.opam.locked` fixes the full application/compiler dependency closure.
+- `learning_path_server.opam.locked` fixes the lean production server closure.
 - `browser-tests/dream_browser_checks.opam.locked` fixes the HTTP, CDP and PNG tools.
 - `formatter.opam.locked` fixes the formatter and its dependencies.
 - Both Dockerfiles use official opam repository commit
@@ -48,11 +49,11 @@ Only the fixed local repository snapshot is refreshed into opam's metadata cache
 1. Check upstream [OCaml releases](https://github.com/ocaml/ocaml/releases),
    [opam releases](https://github.com/ocaml/opam/releases),
    [opam packages](https://opam.ocaml.org/packages/), and image manifests.
-2. Change direct pins in the three `.opam` files as needed. Update matching
+2. Change direct pins in the four `.opam` files as needed. Update matching
    compiler/opam/image/repository references in **both** `Dockerfile` and
    `Dockerfile.resolve`, and the date in `configure-apt.sh` when refreshing OS packages.
 3. Run `bash poc/ocaml-dream/update-locks.sh`. It resolves inside an isolated
-   container and replaces the three lockfiles. Review the complete lock diff.
+   container and replaces the four lockfiles. Review the complete lock diff.
 4. Run native formatting/unit checks, frozen compiler comparisons, development
    integration, production/preview browser tests, and `test-no-node.sh`.
 5. Keep existing screenshot PNGs. A browser/font upgrade needs separate visual
@@ -61,3 +62,6 @@ Only the fixed local repository snapshot is refreshed into opam's metadata cache
 
 The development supervisor treats changes to its application lock and OS package
 snapshot script as toolchain changes and requests a container rebuild.
+
+The optional prebuilt server/toolchain images are pinned and fingerprint-checked
+using the [deployment build workflow](DEPLOYMENT_BUILDS.md).

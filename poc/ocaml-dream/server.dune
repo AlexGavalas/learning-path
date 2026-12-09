@@ -1,0 +1,4 @@
+(executable
+ (name main)
+ (modules main content site assets search settings)
+ (libraries dream yojson uri str unix sqlite3))

@@ -17,8 +17,8 @@ COPY configure-apt.sh /tmp/configure-apt.sh
 RUN sh /tmp/configure-apt.sh debian
 USER opam
 WORKDIR /home/opam/resolve
-COPY --chown=opam:opam learning_path_poc.opam formatter.opam ./
+COPY --chown=opam:opam learning_path_poc.opam learning_path_server.opam formatter.opam ./
 COPY --chown=opam:opam browser-tests/dream_browser_checks.opam ./
-RUN opam install ./learning_path_poc.opam ./dream_browser_checks.opam ./formatter.opam --deps-only --yes --jobs=6 \
-    && opam lock ./learning_path_poc.opam ./dream_browser_checks.opam ./formatter.opam \
+RUN opam install ./learning_path_poc.opam ./learning_path_server.opam ./dream_browser_checks.opam ./formatter.opam --deps-only --yes --jobs=6 \
+    && opam lock ./learning_path_poc.opam ./learning_path_server.opam ./dream_browser_checks.opam ./formatter.opam \
     && opam list --installed --columns=name,version --short > installed-packages.txt

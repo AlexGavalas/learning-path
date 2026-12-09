@@ -19,6 +19,46 @@ jobs:
         timeout-minutes: 30
         steps:
             - uses: actions/checkout@v7
+            - uses: docker/setup-buildx-action@v4.4.1
+              id: buildx
+              with:
+                  driver-opts: default-load=true
+            - name: Use the cached builder for native Docker scripts
+              env:
+                  BUILDER: ${{ steps.buildx.outputs.name }}
+              run: echo "BUILDX_BUILDER=$BUILDER" >> "$GITHUB_ENV"
+            - name: Restore cached native tooling layers
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  target: tooling
+                  outputs: type=cacheonly
+                  cache-from: type=gha,scope=dream-ci-tooling-arm64
+                  cache-to: type=gha,scope=dream-ci-tooling-arm64,mode=max
+            - name: Restore cached native browser-tests layers
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  target: browser-tests
+                  outputs: type=cacheonly
+                  cache-from: type=gha,scope=dream-ci-browser-tests-arm64
+                  cache-to: type=gha,scope=dream-ci-browser-tests-arm64,mode=max
+            - name: Restore cached native formatter layers
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  target: formatter
+                  outputs: type=cacheonly
+                  cache-from: type=gha,scope=dream-ci-formatter-arm64
+                  cache-to: type=gha,scope=dream-ci-formatter-arm64,mode=max
+            - name: Restore cached native server-dependencies layers
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  target: server-dependencies
+                  outputs: type=cacheonly
+                  cache-from: type=gha,scope=dream-ci-server-dependencies-arm64
+                  cache-to: type=gha,scope=dream-ci-server-dependencies-arm64,mode=max
             - run: sudo apt-get update && sudo apt-get install --yes ocaml-nox
             - name: Check generated content, public assets and SQLite index
               run: bash scripts/dream.sh check

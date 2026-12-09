@@ -87,6 +87,10 @@ OCamlformat 0.30.0 is pinned in the Docker formatter stage and both `.ocamlforma
 
 The runtime has been compiled and exercised locally with OCaml 5.5.2, Dream 1.0.0, Yojson 3.0.0, Uri 4.4.0, sqlite3 5.4.2 and Dune 3.25.0. Remote CI and the actual Vercel deployment/architecture remain final-cutover verification gates.
 
+## Deployment build performance
+
+Production builds compile only the HTTP server with a separate dependency lock. CI retains full native tests and uses persistent Docker caches. A verified prebuilt-image path can remove dependency installation from Vercel deployments entirely; see [deployment builds and activation](DEPLOYMENT_BUILDS.md).
+
 ## Locked toolchain
 
 See [dependency maintenance](DEPENDENCIES.md) for the pinned compiler/package-manager versions, transitive opam locks, image digests, OS package snapshots and deliberate update procedure. Normal builds install with `--locked`; they do not resolve newer dependencies.
