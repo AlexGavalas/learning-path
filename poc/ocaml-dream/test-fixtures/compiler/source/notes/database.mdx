@@ -1,0 +1,198 @@
+---
+title: Database
+created: '2022-02-09'
+updated: '2026-12-07'
+published: true
+---
+
+## Learn SQL
+
+- [Lost at SQL](https://lost-at-sql.therobinlord.com)
+- [MySQL for Developers](https://planetscale.com/learn/courses/mysql-for-developers)
+- [PostgreSQL Tutorials](https://www.crunchydata.com/developers/tutorials)
+- [SQL Bolt](https://sqlbolt.com)
+- [SQL Style Guide](https://www.sqlstyle.guide)
+- [Tutorial](https://selectstarsql.com)
+- [YeSQL](https://theartofpostgresql.com/yesql/)
+
+### Games
+
+- [SQL Noir](https://www.sqlnoir.com)
+- [SQL Murder Mystery](https://mystery.knightlab.com)
+- [SQL Zoo](https://sqlzoo.net/wiki/SQL_Tutorial)
+
+---
+
+## Databases
+
+A list of various maintained databases per rough category. Meaning to try them out.
+
+### OLTP (Online Transaction Processing)
+
+Traditional transactional databases for applications that need ACID guarantees and consistent reads/writes.
+
+- [Cockroach DB](https://www.cockroachlabs.com) - Distributed and cloud-native
+- [dolt](https://github.com/dolthub/dolt) - Version-controlled
+- [Immu DB](https://github.com/codenotary/immudb) - Distributed and immutable
+- [Maria DB](https://mariadb.org)
+- [PostgreSQL](https://www.postgresql.org)
+- [RQLite](https://github.com/rqlite/rqlite) - Distributed and lightweight
+- [TiDB](https://github.com/pingcap/tidb) - Distributed
+- [Yugabyte](https://github.com/yugabyte/yugabyte-db) - Distributed and postgres-compatible
+
+### OLAP (Online Analytical Processing)
+
+Optimized for complex queries and data analysis over large datasets.
+
+- [Duck DB](https://github.com/duckdb/duckdb) - Analytical and embedded
+
+### Time Series & Observability
+
+Specialized for storing and querying time-stamped data with high write throughput.
+
+- [Frost DB](https://github.com/polarsignals/frostdb)
+- [Greptime DB](https://github.com/grepTimeTeam/greptimedb)
+- [Quest DB](https://github.com/questdb/questdb)
+- [Timescale](https://github.com/timescale/timescaledb)
+
+### Document & JSON
+
+Schema-flexible databases that store data as documents (usually JSON/BSON).
+
+- [Ferret DB](https://github.com/FerretDB/FerretDB)
+- [Mongo DB](https://github.com/mongodb/mongo)
+- [Polo DB](https://github.com/PoloDB/PoloDB) - Embedded
+
+### Search & Full-Text
+
+Engines optimized for text search, filtering, and complex queries across large document collections.
+
+- [Elasticsearch](https://github.com/elastic/elasticsearch)
+- [Parade DB](https://github.com/paradedb/paradedb)
+
+### Graph Databases
+
+Designed for data with complex relationships and connections.
+
+- [Arango DB](https://github.com/arangodb/arangodb)
+- [Dgraph](https://github.com/dgraph-io/dgraph) - Distributed
+- [Gel](https://github.com/geldata/gel)
+- [Indra DB](https://github.com/indradb/indradb)
+- [Memgraph](https://github.com/memgraph/memgraph)
+- [Neo4j](https://github.com/neo4j/neo4j)
+- [Terminus DB](https://github.com/terminusdb/terminusdb)
+
+### Streaming & Real-Time
+
+Handle continuous data streams and provide real-time processing capabilities.
+
+- [HStream DB](https://github.com/hstreamdb/hstream)
+- [Rising Wave](https://github.com/risingwavelabs/risingwave)
+
+### Wide-Column
+
+Scalable databases that store data in column families, handling massive amounts of data across many servers.
+
+- [Apache Cassandra](https://github.com/apache/cassandra)
+- [Scylla DB](https://github.com/scylladb/scylladb)
+
+### Caching & Session Storage
+
+High-performance in-memory storage for temporary data and acceleration.
+
+- [Dragonfly](https://github.com/dragonflydb/dragonfly)
+- [Memcached](https://github.com/memcached/memcached)
+- [Redis](https://github.com/redis/redis)
+
+### Client-Side & Mobile
+
+Lightweight databases designed for client-side applications, mobile devices, or browser environments.
+
+- [Dexie](https://github.com/dexie/Dexie.js) - IndexedDB wrapper
+- [Immortal DB](https://github.com/gruns/ImmortalDB)
+- [RxDB](https://github.com/pubkey/rxdb)
+- [Watermelon DB](https://github.com/Nozbe/WatermelonDB)
+- [Pouch DB](https://github.com/apache/pouchdb)
+
+### Multi-Model
+
+Support multiple data models (document, graph, key-value) in a single database.
+
+- [Orient DB](https://github.com/orientechnologies/orientdb)
+- [Surreal DB](https://github.com/surrealdb/surrealdb)
+
+### Specialized Use Cases
+
+Databases built for specific domains like AI/ML, collaboration, scientific computing, or IoT.
+
+- [Airspace](https://getair.space/) - Proto
+- [Crate DB](https://github.com/crate/crate) - IoT
+- [Ice Fire DB](https://github.com/IceFireDB/IceFireDB) - In-memory
+- [Minds DB](https://github.com/mindsdb/mindshub) - AI
+- [Share DB](https://github.com/share/sharedb) - Realtime
+- [Tile DB](https://github.com/TileDB-Inc/TileDB) - Scientific computing
+
+### Serverless & Edge
+
+Databases designed to run in serverless environments or at the edge.
+
+- [Starbase DB](https://github.com/outerbase/starbasedb) - SQLite on Cloudflare
+
+### Decentralized
+
+Peer-to-peer databases that don't rely on central servers.
+
+- [Orbit DB](https://github.com/orbitdb/orbitdb)
+
+---
+
+## PostgreSQL
+
+Various Postgres tools and extensions.
+
+- [Awesome Postgres](https://github.com/dhamaniasad/awesome-postgres)
+- [explain.dalibo](https://explain.dalibo.com) - PostgreSQL execution plan visualizer
+- [pg Center](https://github.com/lesovsky/pgcenter)
+- [pg Formatter](https://github.com/darold/pgFormatter)
+- [pg Hero](https://github.com/ankane/pghero)
+- [pg_activity](https://github.com/dalibo/pg_activity)
+- [pg_auto_failover](https://github.com/hapostgres/pg_auto_failover)
+- [pg_timetable](https://github.com/cybertec-postgresql/pg_timetable)
+- [pgbadger](https://github.com/darold/pgbadger)
+- [pgmock](https://github.com/stack-auth/pgmock) - In-memory PostgreSQL for tests
+- [Plansplainer](https://plansplainer.com) - PostgreSQL query plan visualizer
+- [Postgres Type Explorer](https://masteringpostgres.com/types)
+- [postgresql.conf files manager](https://postgresqlco.nf)
+- [PSQL Tips](https://psql-tips.org/psql_tips_all.html)
+- [schemalint](https://github.com/kristiandupont/schemalint) - PostgreSQL schema linter
+- [slonik](https://github.com/gajus/slonik)
+- [spilo](https://github.com/zalando/spilo)
+- [Electric SQL](https://github.com/electric-sql/electric)
+- [MiniPG](https://github.com/progrium/minipg) - Postgres as an executable
+
+---
+
+## Various
+
+- [Awesome DB Development](https://github.com/huachaohuang/awesome-dbdev)
+- [Awesome DB Tools](https://github.com/mgramin/awesome-db-tools)
+- [Awesome MySQL](https://github.com/shlomi-noach/awesome-mysql)
+- [Database of Databases](https://dbdb.io)
+- [DB Engines Ranking](https://db-engines.com/en/ranking)
+- [DB Fiddle](https://www.db-fiddle.com)
+- [dblab](https://github.com/danvergara/dblab)
+- [Draw ER Diagrams](https://dbdiagram.io/home)
+- [DrawDB](https://www.drawdb.app) - Draw ER diagrams
+- [Harlequin](https://github.com/tconbeer/harlequin) - SQLite terminal IDE
+- [iredis](https://github.com/laixintao/iredis)
+- [NSQ](https://github.com/nsqio/nsq) - A realtime distributed messaging platform
+- [soul](https://github.com/thevahidal/soul) - SQLite server
+- [SQL Fluff](https://www.sqlfluff.com) - SQL linter.
+- [SQL Workbench](https://sql-workbench.com) - SQL playground on the browser
+- [tbls](https://github.com/k1LoW/tbls)
+- [TInybase](https://github.com/tinyplex/tinybase) - Reactive data store
+- [vitess](https://vitess.io)
+- [Why Upgrade Postgres](https://why-upgrade.depesz.com) - Postgres version changelog
+- [Postgres Visually](https://nikolays.github.io/PGSimCity)
+- [reylo](https://github.com/colinhacks/reylo) - Import SQL files in TS
+- [DB Delve](https://github.com/ShayanAbbas1/dbdelve) - DB GUI client

@@ -1,0 +1,88 @@
+<p>This was written as part of an internal presentation on one of our bi-weekly “Tech Talks” team meetings in Workable. We discussed and played with new features that were recently introduced to CSS. Below is a summary of the presentation, with some code examples. It is by no means exhaustive, but it should give you a good starting point to explore these features further.</p>
+<p>Code examples in this <a target="_blank" rel="nofollow" href="https://stackblitz.com/edit/stackblitz-starters-yi7vck?file=index.html">stackblitz</a>.</p>
+<h2 id="css-anchor-positioning"><a href="#css-anchor-positioning">CSS anchor positioning</a></h2>
+<p>More official info <a target="_blank" rel="nofollow" href="https://developer.chrome.com/blog/anchor-positioning-api">here</a>.</p>
+<p>We can now position an element relative to another “anchor” element, with automatic repositions based on the viewport.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="css"><code><span class="line"><span class="content-style-f7959b763e465ff2">.anchor</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    anchor-name: --anchorexample;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">.anchored</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    position-anchor: --anchorexample;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    /* Position the element relative to the anchor */</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    top</span><span class="content-style-713f8bdf412bc6f7">: anchor(</span><span class="content-style-1ae2d34194b83560">center</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    left</span><span class="content-style-713f8bdf412bc6f7">: anchor(</span><span class="content-style-1ae2d34194b83560">right</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    /* Or with logical properties */</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    inset-block-start</span><span class="content-style-713f8bdf412bc6f7">: anchor(</span><span class="content-style-1ae2d34194b83560">top</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    inset-inline-start</span><span class="content-style-713f8bdf412bc6f7">: anchor(</span><span class="content-style-1ae2d34194b83560">end</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    /* </span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">        Try to reposition the element with these </span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">        fallbacks in order, if it would not be visible</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">        in the viewport</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    */</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    position-try-fallbacks:</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        flip-inline,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        flip-block,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        flip-block flip-inline;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span></code></pre>
+<h2 id="popover-api"><a href="#popover-api">Popover API</a></h2>
+<p>More official info <a target="_blank" rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API">here</a>.</p>
+<p>With this API, we can create popovers that can be shown and hidden with a simple attribute on the target element. We can also control the behavior of the popover, like if it should close when clicked outside or if it should be closed manually. And all this without any JavaScript!</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="html"><code><span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-f7959b763e465ff2"> popovertarget</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"test-popover-1"</span><span class="content-style-713f8bdf412bc6f7">&gt;Show popover&lt;/</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;</span><span class="content-style-f84c197649449a06">div</span><span class="content-style-f7959b763e465ff2"> popover</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"auto"</span><span class="content-style-f7959b763e465ff2"> id</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"test-popover-1"</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    Hey, I am a popover! I can close when clicked outside!</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;/</span><span class="content-style-f84c197649449a06">div</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span></code></pre>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="html"><code><span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-f7959b763e465ff2"> popovertarget</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"test-popover-2"</span><span class="content-style-f7959b763e465ff2"> popovertargetaction</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"show"</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    Show popover</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;/</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;</span><span class="content-style-f84c197649449a06">div</span><span class="content-style-f7959b763e465ff2"> popover</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"manual"</span><span class="content-style-f7959b763e465ff2"> id</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"test-popover-2"</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    Hey, I am a popover! I must be closed manually!</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    &lt;</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-f7959b763e465ff2"> popovertarget</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"test-popover-2"</span><span class="content-style-f7959b763e465ff2"> popovertargetaction</span><span class="content-style-713f8bdf412bc6f7">=</span><span class="content-style-1616ffd3d282183c">"hide"</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        Hide popover</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    &lt;/</span><span class="content-style-f84c197649449a06">button</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&lt;/</span><span class="content-style-f84c197649449a06">div</span><span class="content-style-713f8bdf412bc6f7">&gt;</span></span></code></pre>
+<h2 id="css-container-queries"><a href="#css-container-queries">CSS container queries</a></h2>
+<p>More official info <a target="_blank" rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries">here</a>.</p>
+<p>Not exactly a new feature, but new-ish. We can now query the size of the container and apply styles based on that. Think of it as media queries, but for the container.</p>
+<p>We combined this one with <a target="_blank" rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting">native CSS nesting</a> and the <a target="_blank" rel="nofollow" href="https://web.dev/articles/media-query-range-syntax">range media query syntax</a>.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="css"><code><span class="line"><span class="content-style-f7959b763e465ff2">.container</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    width</span><span class="content-style-713f8bdf412bc6f7">: </span><span class="content-style-58efcacbe1741899">50</span><span class="content-style-f84c197649449a06">%</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    container-type</span><span class="content-style-713f8bdf412bc6f7">: inline-size;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    .demo</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">        height</span><span class="content-style-713f8bdf412bc6f7">: </span><span class="content-style-58efcacbe1741899">100</span><span class="content-style-f84c197649449a06">px</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">        background-color</span><span class="content-style-713f8bdf412bc6f7">: </span><span class="content-style-1ae2d34194b83560">cadetblue</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">        @container</span><span class="content-style-713f8bdf412bc6f7"> (200px &lt; width &lt; 300px) {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">            background-color</span><span class="content-style-713f8bdf412bc6f7">: </span><span class="content-style-1ae2d34194b83560">red</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span></code></pre>
+<h2 id="css-scroll-driven-animations"><a href="#css-scroll-driven-animations">CSS scroll-driven animations</a></h2>
+<p>More official info <a target="_blank" rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations">here</a>.</p>
+<p>We can now animate elements based on the scroll position of the viewport, in pure CSS. This can be done either taking into account the entire scrollable area or a specific viewport area.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="css"><code><span class="line"><span class="content-style-f84c197649449a06">@keyframes</span><span class="content-style-a62227c02aaeb68f"> spin</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    to {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">        transform</span><span class="content-style-713f8bdf412bc6f7">: </span><span class="content-style-1ae2d34194b83560">rotateY</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-58efcacbe1741899">180</span><span class="content-style-f84c197649449a06">deg</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">@media</span><span class="content-style-713f8bdf412bc6f7"> (prefers-reduced-motion: no-preference) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">    @supports</span><span class="content-style-713f8bdf412bc6f7"> (animation-timeline: </span><span class="content-style-1ae2d34194b83560">scroll</span><span class="content-style-713f8bdf412bc6f7">()) {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">        .item</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">            animation</span><span class="content-style-713f8bdf412bc6f7">: spin </span><span class="content-style-1ae2d34194b83560">linear</span><span class="content-style-1ae2d34194b83560"> both</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">            /* Animate the entire duration of scrolling */</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            animation-timeline: </span><span class="content-style-1ae2d34194b83560">scroll</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">            /* Animate only while scrolling and visible */</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            animation-timeline: view();</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            animation-range: </span><span class="content-style-1ae2d34194b83560">contain</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span></code></pre>
+<p>These features are great additions to CSS and HTML, and they can help us create dynamic web pages without the need for extra JavaScript, resulting in lighter and more performant websites by default. I hope you find these features exciting and I encourage you to explore them further.</p>
+<p>Thank you for reading.</p>

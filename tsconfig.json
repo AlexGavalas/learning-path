@@ -1,5 +1,5 @@
 {
-    "exclude": ["dist", "*.js"],
+    "exclude": ["dist", "*.js", "test-results", "poc/ocaml-dream"],
     "extends": "astro/tsconfigs/base",
     "compilerOptions": {
         "target": "ES2018",

@@ -10,3 +10,6 @@ dist
 
 # lockfile
 pnpm-lock.yaml
+
+# Native OCaml tooling and frozen fixtures have their own checks.
+poc/ocaml-dream/

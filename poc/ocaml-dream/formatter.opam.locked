@@ -1,0 +1,49 @@
+opam-version: "2.0"
+name: "formatter"
+version: "~dev"
+synopsis: "Pinned native formatter for Learning Path"
+maintainer: "Learning Path"
+authors: "Learning Path"
+depends: [
+  "astring" {= "0.8.5"}
+  "base" {= "v0.17.3"}
+  "base-bigarray" {= "base"}
+  "base-domains" {= "base"}
+  "base-effects" {= "base"}
+  "base-nnp" {= "base"}
+  "base-threads" {= "base"}
+  "base-unix" {= "base"}
+  "camlp-streams" {= "5.0.1"}
+  "cmdliner" {= "2.1.2"}
+  "compiler-cloning" {= "enabled"}
+  "csexp" {= "1.5.2"}
+  "dune" {= "3.25.0"}
+  "dune-build-info" {= "3.25.0"}
+  "dune-configurator" {= "3.25.0"}
+  "either" {= "1.0.0"}
+  "fix" {= "20261126"}
+  "fpath" {= "0.7.3"}
+  "menhir" {= "20260209"}
+  "menhirCST" {= "20260209"}
+  "menhirGLR" {= "20260209"}
+  "menhirLib" {= "20260209"}
+  "menhirSdk" {= "20260209"}
+  "ocaml" {= "5.5.2"}
+  "ocaml-base-compiler" {= "5.5.2"}
+  "ocaml-compiler" {= "5.5.2"}
+  "ocaml-options-vanilla" {= "1"}
+  "ocaml-version" {= "4.1.6"}
+  "ocaml_intrinsics_kernel" {= "v0.17.3"}
+  "ocamlbuild" {= "0.16.1"}
+  "ocamlfind" {= "1.9.9~preview"}
+  "ocamlformat" {= "0.30.0"}
+  "ocamlformat-lib" {= "0.30.0"}
+  "ocp-indent" {= "1.10.0"}
+  "re" {= "1.14.0"}
+  "sexplib0" {= "v0.17.0"}
+  "stdio" {= "v0.17.0"}
+  "topkg" {= "1.1.1"}
+  "uucp" {= "18.0.0"}
+  "uuseg" {= "18.0.0"}
+  "uutf" {= "1.0.4"}
+]

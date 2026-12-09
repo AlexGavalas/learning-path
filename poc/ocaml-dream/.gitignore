@@ -1,0 +1,9 @@
+_build/
+_opam/
+.vercel/
+*.install
+__pycache__/
+.preview/
+.tools/
+*.tmp
+.dev/

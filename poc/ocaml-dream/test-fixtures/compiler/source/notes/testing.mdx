@@ -1,0 +1,144 @@
+---
+title: Testing
+created: '2023-01-09'
+updated: '2026-10-18'
+published: true
+---
+
+Find [here](https://github.com/goldbergyoni/javascript-testing-best-practices) and
+[here](https://github.com/goldbergyoni/nodejs-testing-best-practices) lists of best practices for testing.
+
+---
+
+# Frameworks
+
+Here are some popular frameworks and libraries to check out regarding various types of testing.
+
+## Unit
+
+This is the simplest form of testing. Its purpose is to test individual "units" of software and validate each piece works as expected in isolation.
+
+You can find a sample usage of all the below libraries in this [repository](https://github.com/AlexGavalas/test-runners).
+Each library is setup with Typescript and React, and configured to run some simple tests N times, to provide a pretty basic performance benchmark.
+A more thorough review will follow.
+
+- [Ava](https://github.com/avajs/ava)
+- [Japa](https://github.com/japa/runner)
+- [Jasmine](https://github.com/jasmine/jasmine)
+- [Jest](https://github.com/facebook/jest)
+- [Mocha](https://github.com/mochajs/mocha)
+- [Node Tap](https://github.com/tapjs/tapjs)
+- [Node Test Runner](https://nodejs.org/docs/latest-v26.x/api/test.html)
+- [Poku](https://github.com/wellwelwel/poku)
+- [Tape](https://github.com/tape-testing/tape)
+- [Unexpected](https://github.com/unexpectedjs/unexpected)
+- [Vitest](https://github.com/vitest-dev/vitest)
+
+## E2E
+
+E2E (End To End) is a software testing method that validates the entire software along with its integration with external interfaces.
+
+- [Cypress](https://github.com/cypress-io/cypress) and the [cypress-testing-library](https://github.com/testing-library/cypress-testing-library).
+- [Playwright](https://github.com/microsoft/playwright)
+- [Nightwatch](https://github.com/nightwatchjs/nightwatch)
+- [Taiko](https://github.com/getgauge/taiko)
+- [TestCafe](https://github.com/DevExpress/testcafe)
+- [Webdriver](https://github.com/webdriverio/webdriverio)
+
+## Benchmarking
+
+Benchmark testing measures a repeatable set of quantifiable results that serves as a point of reference against which units/services can be compared.
+
+- [tinybench](https://github.com/tinylibs/tinybench)
+- [mitata](https://github.com/evanwashere/mitata)
+
+## Property based
+
+As stated in the <cite>[fast-check repo](https://github.com/dubzzz/fast-check)</cite>,
+"property based testing frameworks check the truthfulness of properties.
+A property is a statement like: for all (x, y, ...) such that precondition(x, y, ...) holds predicate(x, y, ...) is true".
+
+- [fast-check](https://github.com/dubzzz/fast-check)
+
+## Mutation
+
+Bugs, or "mutants", are automatically inserted into the code. The tests are run for each mutant.
+If the tests fail then the mutant is killed. The higher the percentage of mutants killed, the more effective the tests are.
+
+- [Stryker Mutator](https://github.com/stryker-mutator/stryker-js)
+
+## Visual
+
+- [Applitools](https://applitools.com)
+
+---
+
+# HTTP
+
+Frameworks and libraries to help you test Node.js HTTP servers.
+
+- [supertest](https://github.com/forwardemail/supertest)
+- [superwstest](https://github.com/davidje13/superwstest)
+- [nock](https://github.com/nock/nock)
+- [node-mocks-http](https://github.com/eugef/node-mocks-http)
+- [pact](https://github.com/pact-foundation/pact-js)
+- [counterfact](https://github.com/counterfact/api-simulator)
+
+## Benchmarking
+
+- [autocannon](https://github.com/mcollina/autocannon)
+- [oha](https://github.com/hatoo/oha)
+- [vegeta](https://github.com/tsenart/vegeta)
+- [artillery](https://github.com/artilleryio/artillery)
+- [loadtest](https://github.com/alexfernandez/loadtest)
+- [k6](https://github.com/grafana/k6)
+
+---
+
+# Utilities
+
+## Assertions
+
+- [chai](https://github.com/chaijs/chai)
+
+## Mocking
+
+- [MSW](https://github.com/mswjs/msw)
+- [Mirage](https://github.com/miragejs/miragejs)
+- [Sinon](https://github.com/sinonjs/sinon)
+- [esmock](https://github.com/iambumblehead/esmock)
+- [Smocker](https://github.com/smocker-dev/smocker) - Mock server
+- [@epic-web/test-server](https://github.com/epicweb-dev/test-server)
+- [mentoss](https://github.com/humanwhocodes/mentoss)
+
+## Jest specific
+
+- [Accesslint](https://github.com/AccessLint/accesslint)
+- [Jest Axe](https://github.com/nickcolley/jest-axe)
+- [Jest Extended](https://github.com/jest-community/jest-extended)
+- [Jest Preview](https://github.com/nvh95/jest-preview)
+- [Jest Image Snapshot](https://github.com/americanexpress/jest-image-snapshot)
+- [Jest Watch Typeahead](https://github.com/jest-community/jest-watch-typeahead)
+- [Jest When](https://github.com/timkindberg/jest-when)
+- [Reassure](https://github.com/callstack/reassure)
+
+## Vitest specific
+
+- [vitest-plugin-rsc](https://github.com/storybookjs/vitest-plugin-rsc)
+
+## Fake data
+
+- [Faker](https://github.com/faker-js/faker)
+- [JSON Schema Faker](https://github.com/json-schema-faker/json-schema-faker)
+- [Suites](https://github.com/suites-dev/suites-unit)
+
+---
+
+# Various
+
+- [trace.cafe](https://trace.cafe)
+- [Hurl](https://github.com/Orange-OpenSource/hurl) - Test HTTP requests with plain text
+- [Testing Playground](https://testing-playground.com) - @testing-library playground
+- [guidepup](https://github.com/guidepup/guidepup) - Screen reader driver
+- [jsdom-testing-mocks](https://github.com/trurl-master/jsdom-testing-mocks) - Common mocks for jsdom
+- [imapkit](https://github.com/postalsys/imapkit) - Testing IMAP clients

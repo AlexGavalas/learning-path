@@ -1,0 +1,11 @@
+opam-version: "2.0"
+maintainer: "Learning Path"
+authors: "Learning Path"
+synopsis: "Native OCaml Chromium regression tests for Learning Path"
+depends: [
+  "ocaml" {= "5.5.2"}
+  "dune" {= "3.25.0"}
+  "cohttp-lwt-unix" {= "6.3.0"}
+  "stb_image" {= "0.5"}
+  "stb_image_write" {= "0.2"}
+]

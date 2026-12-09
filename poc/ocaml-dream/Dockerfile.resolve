@@ -1,0 +1,24 @@
+FROM ocaml/opam:debian-13-ocaml-5.5@sha256:84dcbd2cac9becfa7070be820dd26be47a7852fec5e8a8d58cb2032bd87f25dd
+USER root
+ARG TARGETARCH
+ADD --checksum=sha256:8b24ef2f3f44a31763f54878454fb52afa1f2db7e00abed58b8d4e7ee7e290a6 https://github.com/ocaml/opam/releases/download/2.6.1/opam-2.6.1-arm64-linux /tmp/opam-arm64
+ADD --checksum=sha256:b533d393a6967150d6ef41cb3d71e147e93ecbabeb59e921aa412c0ae79ebe3d https://github.com/ocaml/opam/releases/download/2.6.1/opam-2.6.1-x86_64-linux /tmp/opam-amd64
+RUN case "$TARGETARCH" in arm64|amd64) install -m 755 "/tmp/opam-$TARGETARCH" /usr/local/bin/opam ;; *) exit 1 ;; esac \
+    && rm /tmp/opam-arm64 /tmp/opam-amd64
+USER opam
+ENV OPAMYES=1
+RUN opam init --reinit --disable-sandboxing --yes --no-setup
+
+RUN git -C /home/opam/opam-repository fetch --depth=1 origin ad6e28b3bf89915847bd2f4a4b45e76dde79fb4f \
+    && git -C /home/opam/opam-repository checkout --detach ad6e28b3bf89915847bd2f4a4b45e76dde79fb4f \
+    && opam update default
+USER root
+COPY configure-apt.sh /tmp/configure-apt.sh
+RUN sh /tmp/configure-apt.sh debian
+USER opam
+WORKDIR /home/opam/resolve
+COPY --chown=opam:opam learning_path_poc.opam formatter.opam ./
+COPY --chown=opam:opam browser-tests/dream_browser_checks.opam ./
+RUN opam install ./learning_path_poc.opam ./dream_browser_checks.opam ./formatter.opam --deps-only --yes --jobs=6 \
+    && opam lock ./learning_path_poc.opam ./dream_browser_checks.opam ./formatter.opam \
+    && opam list --installed --columns=name,version --short > installed-packages.txt

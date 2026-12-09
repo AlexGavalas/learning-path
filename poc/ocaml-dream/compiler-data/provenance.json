@@ -1,0 +1,32 @@
+{
+    "langs": {
+        "version": "4.6.0",
+        "url": "https://registry.npmjs.org/@shikijs/langs/-/langs-4.6.0.tgz",
+        "sha256": "207abd890004ee5fe602ae2b3a69a9bcba37a9af10eb699bd92e198076c62fd7"
+    },
+    "themes": {
+        "version": "4.6.0",
+        "url": "https://registry.npmjs.org/@shikijs/themes/-/themes-4.6.0.tgz",
+        "sha256": "10447dcb55c68e3b501ad0911014a16e906e2d0bf7f5334bd162985024f08fbf"
+    },
+    "files": {
+        "css.json": "39f8984be1ba780ebbfbc41b0034a1532ddde30dd80bd1b8bc5032c3b0ac3695",
+        "haskell.json": "f233f8ec9931323a00a34a89ba7903d9da86752840ed2f32b6c484f53ca67bfc",
+        "html-derivative.json": "67eb8db7ce9dbccddedecfcd58b82c6b0205c3878132798341a69adc1a37bf78",
+        "html.json": "cda31a8e7a9f660a8fb93860bf204f34aa9a81d88552d990fa500e29fc0696b7",
+        "javascript.json": "cc756ee667e41c2e883afa2cc3146a40f85b372e42a575e0538b034acdb9a69a",
+        "json.json": "a1a1ce8d700433c40b423f53b244bf0b5d6ce65e6a29bf4d53c21ca498d77218",
+        "jsx.json": "ce9786888885fc4015835fe8ffcea7de6e15207939357ed2d029dccbe54b400c",
+        "langs-LICENSE.txt": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee",
+        "markdown-vue.json": "685b46fcf76da5037460617b6aa1d2608531303ca6f98490af7ac84788072bc4",
+        "monokai.json": "54cd51811a15c65d78370dc3c26b8a992194013295e4bf3b765a89a8820746bc",
+        "shellscript.json": "aaa282bec8f7cde89fa37098b3c4f64f0e6f8a00e6d32f64afc7b8f5ecdc3496",
+        "themes-LICENSE.txt": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee",
+        "toml.json": "542162302f6db46b1610b54d4eddefadfd7ab8417e8b768c7ab1c9fd753f8162",
+        "typescript.json": "8d74f0d50b42adba441aa418f7c0106adbabe1004f855249c17a62db79911f63",
+        "vue-directives.json": "e0fda0232613618306ec44bdd33c704254fd46f16a9f5f943c6f139c87a5a3b6",
+        "vue-interpolations.json": "4067ffc97832f42372fc437e356014c62ec6255e6e3e4eb8a52cec7331a4158d",
+        "vue-sfc-style-variable-injection.json": "edbe08823da1f39c1a5de85749840164c63f22808caa4aec15f6500946a0810e",
+        "vue.json": "b30f658bfda88d2ced19410e2660d3c07d8678fd3589425faf2e85080ada3ab6"
+    }
+}

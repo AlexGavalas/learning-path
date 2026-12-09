@@ -1,0 +1,82 @@
+<p>Lesson watched on Pluralsight (<a target="_blank" rel="nofollow" href="https://app.pluralsight.com/library/courses/bash-scan-web-applications/table-of-contents">link</a>).</p>
+<p>portscan -&gt; pages -&gt; directories -&gt; vulnerabilities</p>
+<h2 id="discovery"><a href="#discovery">Discovery</a></h2>
+<p>common ports: 80, 443, 8080, 8443</p>
+<blockquote>
+<p>Check metasploitable vm (target practice)</p>
+</blockquote>
+<h3 id="scan-ips"><a href="#scan-ips">Scan ips</a></h3>
+<p>curl with range ips example:</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">curl</span><span class="content-style-1616ffd3d282183c"> http://192.168.2.[1-50]</span></span></code></pre>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">curl</span><span class="content-style-58efcacbe1741899"> -w</span><span class="content-style-1616ffd3d282183c"> 'Success: %{remote_IP}\n'</span><span class="content-style-58efcacbe1741899"> -o</span><span class="content-style-1616ffd3d282183c"> output</span><span class="content-style-58efcacbe1741899"> -s</span><span class="content-style-1616ffd3d282183c"> http://...</span></span></code></pre>
+<p>or with nmap with network range:</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-1616ffd3d282183c"> 192.168.2.0/24</span></span></code></pre>
+<h3 id="scan-ports"><a href="#scan-ports">Scan ports</a></h3>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">curl</span><span class="content-style-58efcacbe1741899"> -w</span><span class="content-style-1616ffd3d282183c"> 'Success: %{remote_port}\n'</span><span class="content-style-58efcacbe1741899"> -s</span><span class="content-style-1616ffd3d282183c"> http://192.168.2.41:[1-1024]</span></span></code></pre>
+<p>or port scan with nmap</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-58efcacbe1741899"> 192.168.2.41</span></span></code></pre>
+<p>scan with nmap for specific ports:</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-58efcacbe1741899"> -p</span><span class="content-style-1616ffd3d282183c"> 80,443</span><span class="content-style-58efcacbe1741899"> 192.168.2.41</span></span></code></pre>
+<p>full port scan:</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-58efcacbe1741899"> -p-</span><span class="content-style-58efcacbe1741899"> 192.168.2.41</span></span></code></pre>
+<p>nmap with aggressive mode “-A” flag. Send packets to each open server and tries to analyze the response.</p>
+<h2 id="enumeration"><a href="#enumeration">Enumeration</a></h2>
+<p>Pages, files, directories, parameters</p>
+<ul>
+<li>Crawling: Simulates user exploration automatically. Stealthy and quick but can miss hidden content (e.g. a page that is not linked)</li>
+</ul>
+<p>Visit every link and download everything:</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">wget</span><span class="content-style-58efcacbe1741899"> --recursive</span><span class="content-style-1616ffd3d282183c"> http://..</span></span></code></pre>
+<ul>
+<li>Brute forcing: Tests common filenames and parameters. Can discover hidden content but is noisy and slow. Important to have a good wordlist, like <a target="_blank" rel="nofollow" href="https://github.com/danielmiessler/seclists">https://github.com/danielmiessler/seclists</a>.</li>
+</ul>
+<p>Example</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f84c197649449a06">for</span><span class="content-style-713f8bdf412bc6f7"> word </span><span class="content-style-f84c197649449a06">in</span><span class="content-style-713f8bdf412bc6f7"> $wordlist; </span><span class="content-style-f84c197649449a06">do</span><span class="content-style-f7959b763e465ff2"> wget</span><span class="content-style-1616ffd3d282183c"> http://site.com/</span><span class="content-style-713f8bdf412bc6f7">$word; </span><span class="content-style-f84c197649449a06">done</span><span class="content-style-713f8bdf412bc6f7">;</span></span></code></pre>
+<p>For parameter brute force, we can use the ffuf tool (<a target="_blank" rel="nofollow" href="https://github.com/ffuf/ffuf">https://github.com/ffuf/ffuf</a>)</p>
+<h2 id="vulnerability-discovery"><a href="#vulnerability-discovery">Vulnerability discovery</a></h2>
+<p>Web server vulnerabilities relate to the web server (e.g. Apache) and are usually misconfigurations or lack of patching.</p>
+<p>Web application vulnerabilities are on the web application implementation (e.g. SQL injections)</p>
+<p>Find vulnerabilities with nmap. Perform all the enumerations and run all the scripts related. This might take some time.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-58efcacbe1741899"> -p</span><span class="content-style-1616ffd3d282183c"> 80,443</span><span class="content-style-58efcacbe1741899"> -A</span><span class="content-style-58efcacbe1741899"> --script=http\*</span><span class="content-style-1616ffd3d282183c"> http://..</span></span></code></pre>
+<p>or the same with nikto (<a target="_blank" rel="nofollow" href="https://github.com/sullo/nikto">https://github.com/sullo/nikto</a>). This might also take some time.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">nikto</span><span class="content-style-58efcacbe1741899"> -h</span><span class="content-style-1616ffd3d282183c"> http://...</span></span></code></pre>
+<h3 id="automating-everything"><a href="#automating-everything">Automating everything</a></h3>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-692e09d8ab1581e0">#!/bin/bash</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">echo</span><span class="content-style-1616ffd3d282183c"> "-- Web application enumeration --"</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">## Test if the script is being executed as root</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">if</span><span class="content-style-713f8bdf412bc6f7"> [[ </span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">$EUID</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-f84c197649449a06"> -ne</span><span class="content-style-58efcacbe1741899"> 0</span><span class="content-style-713f8bdf412bc6f7"> ]]; </span><span class="content-style-f84c197649449a06">then</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	echo</span><span class="content-style-1616ffd3d282183c"> "Please run as root"</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	exit</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">fi</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Test if target is provided</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">if</span><span class="content-style-713f8bdf412bc6f7"> [[ </span><span class="content-style-a62227c02aaeb68f">$1</span><span class="content-style-713f8bdf412bc6f7"> ]]; </span><span class="content-style-f84c197649449a06">then</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">	target</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-a62227c02aaeb68f">$1</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">	domain</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7">$(</span><span class="content-style-1ae2d34194b83560">echo</span><span class="content-style-713f8bdf412bc6f7"> $target </span><span class="content-style-f84c197649449a06">|</span><span class="content-style-f7959b763e465ff2"> cut</span><span class="content-style-58efcacbe1741899"> -d</span><span class="content-style-1616ffd3d282183c"> '/'</span><span class="content-style-58efcacbe1741899"> -f</span><span class="content-style-58efcacbe1741899"> 3</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	echo</span><span class="content-style-1616ffd3d282183c"> "Target: </span><span class="content-style-713f8bdf412bc6f7">$target</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	echo</span><span class="content-style-1616ffd3d282183c"> "Domain: </span><span class="content-style-713f8bdf412bc6f7">$domain</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">else</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	echo</span><span class="content-style-1616ffd3d282183c"> "Target not provided"</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">	exit</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">fi</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">mkdir</span><span class="content-style-713f8bdf412bc6f7"> $domain;</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">cd</span><span class="content-style-1616ffd3d282183c"> ./</span><span class="content-style-713f8bdf412bc6f7">$domain;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Crawl the web application</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">wget</span><span class="content-style-58efcacbe1741899"> --recursive</span><span class="content-style-713f8bdf412bc6f7"> $target</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Bruteforcing files/directories</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Check dirb is installed</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">dirb</span><span class="content-style-713f8bdf412bc6f7"> $target </span><span class="content-style-1616ffd3d282183c">/usr/share/wordlists/dirb/small.txt</span><span class="content-style-58efcacbe1741899"> -o</span><span class="content-style-1616ffd3d282183c"> dirb-scan.txt</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Use NMAP to discover vulnerabilites</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">nmap</span><span class="content-style-58efcacbe1741899"> -p</span><span class="content-style-1616ffd3d282183c"> 80,443</span><span class="content-style-58efcacbe1741899"> -A</span><span class="content-style-58efcacbe1741899"> --script=http</span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> $domain </span><span class="content-style-58efcacbe1741899">-oN</span><span class="content-style-1616ffd3d282183c"> nmap-scan.txt</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Run nikto to enumerate vulnerabilities</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Check nikto is installed</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">nikto</span><span class="content-style-58efcacbe1741899"> -o</span><span class="content-style-1616ffd3d282183c"> nikto-scan.txt</span><span class="content-style-58efcacbe1741899"> -h</span><span class="content-style-713f8bdf412bc6f7"> $target</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">echo</span><span class="content-style-1616ffd3d282183c"> "-- Enumeration complete! --"</span></span></code></pre>

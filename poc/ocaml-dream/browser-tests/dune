@@ -1,0 +1,15 @@
+(library
+ (name browser_support)
+ (wrapped false)
+ (modules cdp screenshot)
+ (libraries yojson unix base64 stb_image stb_image_write))
+
+(executable
+ (name browser_checks)
+ (modules browser_checks compiler_frontmatter compiler_util artifact_support)
+ (libraries browser_support cohttp-lwt-unix lambdasoup yaml uutf uucp digestif sqlite3 str uri))
+
+(test
+ (name browser_support_test)
+ (modules browser_support_test)
+ (libraries browser_support))

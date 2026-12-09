@@ -5,7 +5,15 @@ import ts from 'typescript-eslint';
 
 export default [
     {
-        ignores: ['*.js', '.astro', 'dist', '**/*.d.ts', 'coverage'],
+        ignores: [
+            '*.js',
+            '.astro',
+            'dist',
+            '**/*.d.ts',
+            'coverage',
+            'test-results/**',
+            'poc/ocaml-dream/**',
+        ],
     },
     js.configs.all,
     ...ts.configs.recommendedTypeChecked,

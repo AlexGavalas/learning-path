@@ -1,0 +1,37 @@
+<p>Lesson watched on Pluralsight (<a href="https://app.pluralsight.com/library/courses/optimize-performance-react/table-of-contents" rel="nofollow" target="_blank">link</a>).</p>
+<p>What is VDOM.</p>
+<h2 id="summary-of-rendering-in-react"><a href="#summary-of-rendering-in-react">Summary of rendering in React</a></h2>
+<p>A React render cycle consists of two phases:</p>
+<ol>
+<li>The <code>render</code> phase: Here React updates the current VDOM to reflect the changes in the UI, calculating the new VDOM. This is a relative cheap operation</li>
+<li>The <code>commit</code> phase: The changes are applied to the DOM</li>
+</ol>
+<blockquote>
+<p>React 18 - concurrent mode - render in chunks</p>
+</blockquote>
+<p>Before React 18, the render phase was “synchronous”, meaning that when a render cycle started, it was guaranteed to finish, blocking the main thread. In React 18 this is no longer the case. The render phase can be interrupted by other tasks, such as user input or network requests. React calls this concurrent mode. In this mode, we can mark some updates as “non-urgent”, allowing their render phase to be interrupted.</p>
+<p>Add <code>&#x3C;Demo /></code> here. Long list filtering? Show <code>startTransition</code> / <code>useTransition</code> / <code>isPending</code>.
+<code>startTransition</code> actually re-renders the current view to set the <code>isPending</code> flag to <code>true</code>. So if the current view is expensive to re-render, we won’t see a performance improvement from this change alone.</p>
+<p>React Profiler - Name fns to see them in the profiler</p>
+<p>main thead - worker thread ?
+<a href="https://web.dev/long-tasks-devtools/#what-are-long-tasks" rel="nofollow" target="_blank">https://web.dev/long-tasks-devtools/#what-are-long-tasks</a></p>
+<p>RSC / Hydration?</p>
+<h1 id="fixing-wasted-rendering-issues"><a href="#fixing-wasted-rendering-issues">Fixing Wasted Rendering Issues</a></h1>
+<p>useCallback
+memo - second argument to change equality check e.g. objects
+shouldComponentUpdate</p>
+<p>Why <code>key</code> is important in lists</p>
+<p>immutable data - do not mutate old references
+e.g. do not - <code>delete data[id]</code>
+do - <code>const clonedData = {...data}; delete clonedData[id];</code>
+immutable libraries - immer, immutable.js
+fp / pure functions mindset</p>
+<h1 id="fixing-expensive-operations"><a href="#fixing-expensive-operations">Fixing Expensive Operations</a></h1>
+<p>useMemo - memoize expensive operations
+compute higher in the tree
+List Virtualization</p>
+<h1 id="fixing-large-bundles"><a href="#fixing-large-bundles">Fixing Large Bundles</a></h1>
+<h2 id="lazy-loading"><a href="#lazy-loading">Lazy Loading</a></h2>
+<p>React.lazy
+Dynamic import</p>
+<h2 id="code-splitting"><a href="#code-splitting">Code Splitting</a></h2>

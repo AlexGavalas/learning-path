@@ -1,0 +1,123 @@
+<p>Find <a href="https://github.com/goldbergyoni/javascript-testing-best-practices" rel="nofollow" target="_blank">here</a> and
+<a href="https://github.com/goldbergyoni/nodejs-testing-best-practices" rel="nofollow" target="_blank">here</a> lists of best practices for testing.</p>
+<hr>
+<h1 id="frameworks"><a href="#frameworks">Frameworks</a></h1>
+<p>Here are some popular frameworks and libraries to check out regarding various types of testing.</p>
+<h2 id="unit"><a href="#unit">Unit</a></h2>
+<p>This is the simplest form of testing. Its purpose is to test individual “units” of software and validate each piece works as expected in isolation.</p>
+<p>You can find a sample usage of all the below libraries in this <a href="https://github.com/AlexGavalas/test-runners" rel="nofollow" target="_blank">repository</a>.
+Each library is setup with Typescript and React, and configured to run some simple tests N times, to provide a pretty basic performance benchmark.
+A more thorough review will follow.</p>
+<ul>
+<li><a href="https://github.com/avajs/ava" rel="nofollow" target="_blank">Ava</a></li>
+<li><a href="https://github.com/japa/runner" rel="nofollow" target="_blank">Japa</a></li>
+<li><a href="https://github.com/jasmine/jasmine" rel="nofollow" target="_blank">Jasmine</a></li>
+<li><a href="https://github.com/facebook/jest" rel="nofollow" target="_blank">Jest</a></li>
+<li><a href="https://github.com/mochajs/mocha" rel="nofollow" target="_blank">Mocha</a></li>
+<li><a href="https://github.com/tapjs/tapjs" rel="nofollow" target="_blank">Node Tap</a></li>
+<li><a href="https://nodejs.org/docs/latest-v26.x/api/test.html" rel="nofollow" target="_blank">Node Test Runner</a></li>
+<li><a href="https://github.com/wellwelwel/poku" rel="nofollow" target="_blank">Poku</a></li>
+<li><a href="https://github.com/tape-testing/tape" rel="nofollow" target="_blank">Tape</a></li>
+<li><a href="https://github.com/unexpectedjs/unexpected" rel="nofollow" target="_blank">Unexpected</a></li>
+<li><a href="https://github.com/vitest-dev/vitest" rel="nofollow" target="_blank">Vitest</a></li>
+</ul>
+<h2 id="e2e"><a href="#e2e">E2E</a></h2>
+<p>E2E (End To End) is a software testing method that validates the entire software along with its integration with external interfaces.</p>
+<ul>
+<li><a href="https://github.com/cypress-io/cypress" rel="nofollow" target="_blank">Cypress</a> and the <a href="https://github.com/testing-library/cypress-testing-library" rel="nofollow" target="_blank">cypress-testing-library</a>.</li>
+<li><a href="https://github.com/microsoft/playwright" rel="nofollow" target="_blank">Playwright</a></li>
+<li><a href="https://github.com/nightwatchjs/nightwatch" rel="nofollow" target="_blank">Nightwatch</a></li>
+<li><a href="https://github.com/getgauge/taiko" rel="nofollow" target="_blank">Taiko</a></li>
+<li><a href="https://github.com/DevExpress/testcafe" rel="nofollow" target="_blank">TestCafe</a></li>
+<li><a href="https://github.com/webdriverio/webdriverio" rel="nofollow" target="_blank">Webdriver</a></li>
+</ul>
+<h2 id="benchmarking"><a href="#benchmarking">Benchmarking</a></h2>
+<p>Benchmark testing measures a repeatable set of quantifiable results that serves as a point of reference against which units/services can be compared.</p>
+<ul>
+<li><a href="https://github.com/tinylibs/tinybench" rel="nofollow" target="_blank">tinybench</a></li>
+<li><a href="https://github.com/evanwashere/mitata" rel="nofollow" target="_blank">mitata</a></li>
+</ul>
+<h2 id="property-based"><a href="#property-based">Property based</a></h2>
+<p>As stated in the <cite><a href="https://github.com/dubzzz/fast-check" rel="nofollow" target="_blank">fast-check repo</a></cite>,
+“property based testing frameworks check the truthfulness of properties.
+A property is a statement like: for all (x, y, …) such that precondition(x, y, …) holds predicate(x, y, …) is true”.</p>
+<ul>
+<li><a href="https://github.com/dubzzz/fast-check" rel="nofollow" target="_blank">fast-check</a></li>
+</ul>
+<h2 id="mutation"><a href="#mutation">Mutation</a></h2>
+<p>Bugs, or “mutants”, are automatically inserted into the code. The tests are run for each mutant.
+If the tests fail then the mutant is killed. The higher the percentage of mutants killed, the more effective the tests are.</p>
+<ul>
+<li><a href="https://github.com/stryker-mutator/stryker-js" rel="nofollow" target="_blank">Stryker Mutator</a></li>
+</ul>
+<h2 id="visual"><a href="#visual">Visual</a></h2>
+<ul>
+<li><a href="https://applitools.com" rel="nofollow" target="_blank">Applitools</a></li>
+</ul>
+<hr>
+<h1 id="http"><a href="#http">HTTP</a></h1>
+<p>Frameworks and libraries to help you test Node.js HTTP servers.</p>
+<ul>
+<li><a href="https://github.com/forwardemail/supertest" rel="nofollow" target="_blank">supertest</a></li>
+<li><a href="https://github.com/davidje13/superwstest" rel="nofollow" target="_blank">superwstest</a></li>
+<li><a href="https://github.com/nock/nock" rel="nofollow" target="_blank">nock</a></li>
+<li><a href="https://github.com/eugef/node-mocks-http" rel="nofollow" target="_blank">node-mocks-http</a></li>
+<li><a href="https://github.com/pact-foundation/pact-js" rel="nofollow" target="_blank">pact</a></li>
+<li><a href="https://github.com/counterfact/api-simulator" rel="nofollow" target="_blank">counterfact</a></li>
+</ul>
+<h2 id="benchmarking-1"><a href="#benchmarking-1">Benchmarking</a></h2>
+<ul>
+<li><a href="https://github.com/mcollina/autocannon" rel="nofollow" target="_blank">autocannon</a></li>
+<li><a href="https://github.com/hatoo/oha" rel="nofollow" target="_blank">oha</a></li>
+<li><a href="https://github.com/tsenart/vegeta" rel="nofollow" target="_blank">vegeta</a></li>
+<li><a href="https://github.com/artilleryio/artillery" rel="nofollow" target="_blank">artillery</a></li>
+<li><a href="https://github.com/alexfernandez/loadtest" rel="nofollow" target="_blank">loadtest</a></li>
+<li><a href="https://github.com/grafana/k6" rel="nofollow" target="_blank">k6</a></li>
+</ul>
+<hr>
+<h1 id="utilities"><a href="#utilities">Utilities</a></h1>
+<h2 id="assertions"><a href="#assertions">Assertions</a></h2>
+<ul>
+<li><a href="https://github.com/chaijs/chai" rel="nofollow" target="_blank">chai</a></li>
+</ul>
+<h2 id="mocking"><a href="#mocking">Mocking</a></h2>
+<ul>
+<li><a href="https://github.com/mswjs/msw" rel="nofollow" target="_blank">MSW</a></li>
+<li><a href="https://github.com/miragejs/miragejs" rel="nofollow" target="_blank">Mirage</a></li>
+<li><a href="https://github.com/sinonjs/sinon" rel="nofollow" target="_blank">Sinon</a></li>
+<li><a href="https://github.com/iambumblehead/esmock" rel="nofollow" target="_blank">esmock</a></li>
+<li><a href="https://github.com/smocker-dev/smocker" rel="nofollow" target="_blank">Smocker</a> - Mock server</li>
+<li><a href="https://github.com/epicweb-dev/test-server" rel="nofollow" target="_blank">@epic-web/test-server</a></li>
+<li><a href="https://github.com/humanwhocodes/mentoss" rel="nofollow" target="_blank">mentoss</a></li>
+</ul>
+<h2 id="jest-specific"><a href="#jest-specific">Jest specific</a></h2>
+<ul>
+<li><a href="https://github.com/AccessLint/accesslint" rel="nofollow" target="_blank">Accesslint</a></li>
+<li><a href="https://github.com/nickcolley/jest-axe" rel="nofollow" target="_blank">Jest Axe</a></li>
+<li><a href="https://github.com/jest-community/jest-extended" rel="nofollow" target="_blank">Jest Extended</a></li>
+<li><a href="https://github.com/nvh95/jest-preview" rel="nofollow" target="_blank">Jest Preview</a></li>
+<li><a href="https://github.com/americanexpress/jest-image-snapshot" rel="nofollow" target="_blank">Jest Image Snapshot</a></li>
+<li><a href="https://github.com/jest-community/jest-watch-typeahead" rel="nofollow" target="_blank">Jest Watch Typeahead</a></li>
+<li><a href="https://github.com/timkindberg/jest-when" rel="nofollow" target="_blank">Jest When</a></li>
+<li><a href="https://github.com/callstack/reassure" rel="nofollow" target="_blank">Reassure</a></li>
+</ul>
+<h2 id="vitest-specific"><a href="#vitest-specific">Vitest specific</a></h2>
+<ul>
+<li><a href="https://github.com/storybookjs/vitest-plugin-rsc" rel="nofollow" target="_blank">vitest-plugin-rsc</a></li>
+</ul>
+<h2 id="fake-data"><a href="#fake-data">Fake data</a></h2>
+<ul>
+<li><a href="https://github.com/faker-js/faker" rel="nofollow" target="_blank">Faker</a></li>
+<li><a href="https://github.com/json-schema-faker/json-schema-faker" rel="nofollow" target="_blank">JSON Schema Faker</a></li>
+<li><a href="https://github.com/suites-dev/suites-unit" rel="nofollow" target="_blank">Suites</a></li>
+</ul>
+<hr>
+<h1 id="various"><a href="#various">Various</a></h1>
+<ul>
+<li><a href="https://trace.cafe" rel="nofollow" target="_blank">trace.cafe</a></li>
+<li><a href="https://github.com/Orange-OpenSource/hurl" rel="nofollow" target="_blank">Hurl</a> - Test HTTP requests with plain text</li>
+<li><a href="https://testing-playground.com" rel="nofollow" target="_blank">Testing Playground</a> - @testing-library playground</li>
+<li><a href="https://github.com/guidepup/guidepup" rel="nofollow" target="_blank">guidepup</a> - Screen reader driver</li>
+<li><a href="https://github.com/trurl-master/jsdom-testing-mocks" rel="nofollow" target="_blank">jsdom-testing-mocks</a> - Common mocks for jsdom</li>
+<li><a href="https://github.com/postalsys/imapkit" rel="nofollow" target="_blank">imapkit</a> - Testing IMAP clients</li>
+</ul>

@@ -1,0 +1,578 @@
+<p>Lesson watched on Pluralsight (<a target="_blank" rel="nofollow" href="https://app.pluralsight.com/library/courses/javascript-practical-design-patterns/table-of-contents">link</a>).</p>
+<p>This is <strong>not</strong> a deep dive into the topic, rather a short introduction to the design patterns mentioned in the course.
+A deep dive may follow in a future piece.</p>
+<p>Design patterns have emerged as solutions to common programming challenges and best practices for structuring and organising code. The concept of design patterns originated from Christopher Alexander’s architectural work (<a target="_blank" rel="nofollow" href="https://www.patternlanguage.com">“A pattern language”</a>) and was later adapted to software development by the Gang of Four in their book <strong>“Design Patterns: Elements of Reusable Object-Oriented Software”</strong>. JavaScript design patterns gained popularity as developers sought ways to address the language’s unique features and limitations, ultimately leading to the creation of patterns like constructor, module, factory, singleton, and more. These patterns have since become valuable tools for developers, promoting code reuse, maintainability and flexibility.</p>
+<p>To be more accurate, a design pattern</p>
+<ul>
+<li>Solves a problem</li>
+<li>Is a proven concept</li>
+<li>Does not describe an obvious solution (e.g. it is not a for loop)</li>
+<li>Describes a relationship, how things interact</li>
+<li>Has a significant human component, we have to make it work for our scenario</li>
+</ul>
+<p>We are going to shortly look over the following patterns, each with a short code sample.</p>
+<ul>
+<li><strong>Creational</strong>: constructor, module, factory, singleton</li>
+<li><strong>Structural</strong>: decorator, facade, flyweight</li>
+<li><strong>Behavioural</strong>: command, mediator, observer</li>
+</ul>
+<h2 id="creational-design-patterns"><a href="#creational-design-patterns">Creational design patterns</a></h2>
+<p>These patterns provide solutions for creating objects in a flexible and reusable manner. They address various aspects of object creation, such as creating objects based on specific conditions and providing a centralised interface for object creation. They aim to increase flexibility, promote code reuse, and simplify object creation processes.</p>
+<h3 id="constructor-pattern"><a href="#constructor-pattern">Constructor pattern</a></h3>
+<p>Create new objects with their own object scope. Usually, when using this pattern, we want to create more than one objects.</p>
+<p>The <code>new</code> keyword:</p>
+<ul>
+<li>Creates a new object</li>
+<li>Links to an object prototype</li>
+<li>Binds <code>this</code> to the new object scope</li>
+<li>Returns <code>this</code> implicitly</li>
+</ul>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">function</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">    this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">    this</span><span class="content-style-713f8bdf412bc6f7">.published </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> false</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">    this</span><span class="content-style-713f8bdf412bc6f7">.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-f84c197649449a06"> =</span><span class="content-style-3ed167c461e23445"> function</span><span class="content-style-713f8bdf412bc6f7"> () {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.published </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> true</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    };</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">jsEngineerJob.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span></code></pre>
+<p>We can do the same with the <code>class</code> keyword.</p>
+<p><strong>Note</strong>: Javascript does not have actual classes, they are transpiled to functions and prototypes under the hood.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.published </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> false</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.published </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> true</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">jsEngineerJob.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Straightforward to use.</li>
+<li>Encapsulates the creation and initialisation logic.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Lack of privacy, all properties and methods are public. Though this can change when using <a target="_blank" rel="nofollow" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_class_fields">private class fields</a>.</li>
+<li>Can be memory inefficient, since methods are duplicated for each instance.</li>
+</ul>
+<h4 id="prototype"><a href="#prototype">Prototype</a></h4>
+<p>This is a way to create objects by defining a prototype object that serves as a blueprint. Properties and methods can be added to the prototype, which are then inherited by all instances created from it through the prototype chain. This promotes code reuse and avoids duplicating common properties and methods for each instance. The pattern emphasises inheritance and shared behavior among objects.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> job </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    title: </span><span class="content-style-1616ffd3d282183c">''</span><span class="content-style-713f8bdf412bc6f7">,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    published: </span><span class="content-style-58efcacbe1741899">false</span><span class="content-style-713f8bdf412bc6f7">,</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.published </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> true</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> Object.</span><span class="content-style-f7959b763e465ff2">create</span><span class="content-style-713f8bdf412bc6f7">(job);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">jsEngineerJob.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c"> 'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">jsEngineerJob.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Code reuse and memory efficiency, all objects share the same methods.</li>
+<li>Dynamic runtime modification, properties can be modified at runtime. Depending on the use case though, this can be also be a con.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Potential modification risks at runtime.</li>
+<li>Complexity and potential confusion, since it involves a prototype chain.</li>
+</ul>
+<h3 id="module-pattern"><a href="#module-pattern">Module pattern</a></h3>
+<p>This pattern is a way to encapsulate related functions and variables into a single, self-contained module. It allows for logical grouping and organisation of code, promoting modularity and reusability. The module pattern helps to avoid polluting the global namespace and provides a level of privacy by creating a closure around the module’s implementation. It allows for the selective exposure of public methods and properties, while keeping other internal elements inaccessible from the outside. Using this pattern, we do not want multiple instances of an object, but it is not enforced in some way.</p>
+<p>Examples</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-692e09d8ab1581e0">// A function</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> DatabaseService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> (</span><span class="content-style-3ed167c461e23445">function</span><span class="content-style-713f8bdf412bc6f7"> () {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    let</span><span class="content-style-713f8bdf412bc6f7"> aPrivateVariable </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 42</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">    return</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">        find</span><span class="content-style-713f8bdf412bc6f7">() {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">        save</span><span class="content-style-713f8bdf412bc6f7">() {},</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    };</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">})();</span></span></code></pre>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-692e09d8ab1581e0">// A module</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">let</span><span class="content-style-713f8bdf412bc6f7"> aPrivateVariable </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 42</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">module</span><span class="content-style-713f8bdf412bc6f7">.</span><span class="content-style-3ed167c461e23445">exports</span><span class="content-style-713f8bdf412bc6f7">.DatabaseService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    find</span><span class="content-style-713f8bdf412bc6f7">() {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    save</span><span class="content-style-713f8bdf412bc6f7">() {},</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span></code></pre>
+<h3 id="revealing-module-pattern"><a href="#revealing-module-pattern">Revealing module pattern</a></h3>
+<p>A slight variation on the module pattern. The main concept here, is that all functionality and variables should be hidden unless deliberately exposed. By looking at the return statement we can easily see what is exposed.</p>
+<p>Example</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> DatabaseService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> (</span><span class="content-style-3ed167c461e23445">function</span><span class="content-style-713f8bdf412bc6f7"> () {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    let</span><span class="content-style-713f8bdf412bc6f7"> aPrivateVariable </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 42</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    function</span><span class="content-style-f7959b763e465ff2"> find</span><span class="content-style-713f8bdf412bc6f7">() {}</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    function</span><span class="content-style-f7959b763e465ff2"> save</span><span class="content-style-713f8bdf412bc6f7">() {}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">    return</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        find,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        save,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    };</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">})();</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Encapsulation and privacy, only the exposed properties and methods are accessible from the outside.</li>
+<li>Organisation and structure.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Limited access to private methods and properties, which can make testing more challenging.</li>
+</ul>
+<h3 id="factory-pattern"><a href="#factory-pattern">Factory pattern</a></h3>
+<p>This pattern acts as a central factory that handles the creation of objects based on specific conditions or parameters. It provides a way to create objects without specifying their class or type explicitly.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">HybridJob</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.type </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c"> 'hybrid'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">RemoteJob</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.type </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c"> 'remote'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">JobFactory</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    getJob</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">type</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        switch</span><span class="content-style-713f8bdf412bc6f7"> (type) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">            case</span><span class="content-style-1616ffd3d282183c"> 'hybrid'</span><span class="content-style-713f8bdf412bc6f7">:</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">                return</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> HybridJob</span><span class="content-style-713f8bdf412bc6f7">(title);</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">            case</span><span class="content-style-1616ffd3d282183c"> 'remote'</span><span class="content-style-713f8bdf412bc6f7">:</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">                return</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> RemoteJob</span><span class="content-style-713f8bdf412bc6f7">(title);</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">            default</span><span class="content-style-713f8bdf412bc6f7">:</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">                throw</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Error</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Unknown job type: </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">type</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jobFactory </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobFactory</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> jobFactory.</span><span class="content-style-f7959b763e465ff2">getJob</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'remote'</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Abstraction and flexibility. It provides a centralised place for object creation.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Complexity, since a single factory is responsible for creating multiple objects.</li>
+<li>Limited customisation, since all objects are created through the same factory.</li>
+</ul>
+<h3 id="singleton-pattern"><a href="#singleton-pattern">Singleton pattern</a></h3>
+<p>This is a pattern that lets us ensure that a class has only one instance, while providing a global access point to this instance.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">JobFactory</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    instance </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> null</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        if</span><span class="content-style-713f8bdf412bc6f7"> (JobFactory.instance) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">            return</span><span class="content-style-713f8bdf412bc6f7"> JobFactory.instance;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        JobFactory.instance </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> instance1 </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobFactory</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> instance2 </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobFactory</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">instance1 </span><span class="content-style-f84c197649449a06">===</span><span class="content-style-713f8bdf412bc6f7"> instance2; </span><span class="content-style-692e09d8ab1581e0">// true</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Single instance, which can be useful for managing shared resources.</li>
+<li>Efficient resource utilisation.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>May result in tight coupling.</li>
+<li>Difficult to test.</li>
+</ul>
+<h2 id="structural-design-patterns"><a href="#structural-design-patterns">Structural design patterns</a></h2>
+<p>These patterns are concerned with the composition and structure of objects. They aim to define relationships between objects to form larger, more flexible structures. They provide solutions for organising and combining objects to achieve the desired functionality, such as simplifying complex interactions, facilitating communication between objects, or adapting interfaces between incompatible objects. Structural design patterns focus on the arrangement and composition of objects rather than solely extending or simplifying their functionality.</p>
+<h3 id="decorator-pattern"><a href="#decorator-pattern">Decorator pattern</a></h3>
+<p>With this pattern we can add functionality to an object without being obtrusive. It lets us attach new behaviour, by wrapping the original. This pattern allows us to have extended functionality and it can be used to protect the existing functionality.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Publishing job: '</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.title);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">HypedJobDecorator</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.job </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> job;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.job.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Hyped job: Also posting on Twitter.'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> hypedJsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> HypedJobDecorator</span><span class="content-style-713f8bdf412bc6f7">(jsEngineerJob);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">hypedJsEngineerJob.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Flexible and dynamic, since we can add functionality at runtime.</li>
+<li>Preserves the object’s interface.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Can be complex, since each decorator adds a new layer of functionality.</li>
+</ul>
+<h3 id="facade-pattern"><a href="#facade-pattern">Facade pattern</a></h3>
+<p>Provides a simpler interface to a more complicated system.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> JobService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    setPublishDate</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    notifyPublish</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    save</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {},</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> JobServiceFacade </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publishAndNotify</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        JobService.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">(job);</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        if</span><span class="content-style-713f8bdf412bc6f7"> (job.published) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            JobService.</span><span class="content-style-f7959b763e465ff2">setPublishDate</span><span class="content-style-713f8bdf412bc6f7">(job);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            JobService.</span><span class="content-style-f7959b763e465ff2">notifyPublish</span><span class="content-style-713f8bdf412bc6f7">(job);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            JobService.</span><span class="content-style-f7959b763e465ff2">save</span><span class="content-style-713f8bdf412bc6f7">(job);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">JobServiceFacade.</span><span class="content-style-f7959b763e465ff2">publishAndNotify</span><span class="content-style-713f8bdf412bc6f7">(jsEngineerJob);</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Simplifies the interface of a complex system.</li>
+<li>Improved maintainability and modularity.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Limited customisation to the underlying system.</li>
+<li>Potential performance impact, since it adds an additional layer of method calls.</li>
+</ul>
+<h3 id="flyweight-pattern"><a href="#flyweight-pattern">Flyweight pattern</a></h3>
+<p>This pattern helps conserve memory by sharing common data between multiple objects instead of keeping all of the data in each object.</p>
+<p><strong>Note</strong>: Only useful when we have a lot of objects.</p>
+<p><em>Needs to be run in node since it uses <code>process.memoryUsage()</code></em></p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">({ </span><span class="content-style-a62227c02aaeb68f">id</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">company</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">type</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">companyBenefits</span><span class="content-style-713f8bdf412bc6f7"> }) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.id </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> id;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.company </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> company;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.type </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> type;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.companyBenefits </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> companyBenefits;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">FlyweightJob</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">({ </span><span class="content-style-a62227c02aaeb68f">id</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-a62227c02aaeb68f">rest</span><span class="content-style-713f8bdf412bc6f7"> }) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.id </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> id;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.flyweight </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> FlyweightFactory.</span><span class="content-style-f7959b763e465ff2">getFlyweight</span><span class="content-style-713f8bdf412bc6f7">(rest);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Flyweight</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">({ </span><span class="content-style-a62227c02aaeb68f">company</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">type</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">companyBenefits</span><span class="content-style-713f8bdf412bc6f7"> }) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.company </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> company;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.type </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> type;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.companyBenefits </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> companyBenefits;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> FlyweightFactory </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    flyweights: {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    getFlyweight</span><span class="content-style-713f8bdf412bc6f7">({ </span><span class="content-style-a62227c02aaeb68f">company</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">type</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">companyBenefits</span><span class="content-style-713f8bdf412bc6f7"> }) {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">        const</span><span class="content-style-713f8bdf412bc6f7"> key </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c"> `</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">company</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">-</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">type</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">        if</span><span class="content-style-713f8bdf412bc6f7"> (</span><span class="content-style-f84c197649449a06">!</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.flyweights[key]) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">            this</span><span class="content-style-713f8bdf412bc6f7">.flyweights[key] </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Flyweight</span><span class="content-style-713f8bdf412bc6f7">({</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">                company,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">                type,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">                companyBenefits,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">.flyweights[key];</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    countFlyweights</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-713f8bdf412bc6f7"> Object.</span><span class="content-style-f7959b763e465ff2">keys</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.flyweights).length;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-f7959b763e465ff2"> getJobService</span><span class="content-style-f84c197649449a06"> =</span><span class="content-style-713f8bdf412bc6f7"> ({ </span><span class="content-style-a62227c02aaeb68f">type</span><span class="content-style-713f8bdf412bc6f7"> }) </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> ({</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    jobs: {},</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    createJob</span><span class="content-style-713f8bdf412bc6f7">({ </span><span class="content-style-a62227c02aaeb68f">id</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-a62227c02aaeb68f">data</span><span class="content-style-713f8bdf412bc6f7"> }) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        if</span><span class="content-style-713f8bdf412bc6f7"> (type </span><span class="content-style-f84c197649449a06">===</span><span class="content-style-1616ffd3d282183c"> 'job'</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">            this</span><span class="content-style-713f8bdf412bc6f7">.jobs[id] </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> Job</span><span class="content-style-713f8bdf412bc6f7">({ id, </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-713f8bdf412bc6f7">data });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        } </span><span class="content-style-f84c197649449a06">else</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">            this</span><span class="content-style-713f8bdf412bc6f7">.jobs[id] </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> FlyweightJob</span><span class="content-style-713f8bdf412bc6f7">({ id, </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-713f8bdf412bc6f7">data });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    countJobs</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-713f8bdf412bc6f7"> Object.</span><span class="content-style-f7959b763e465ff2">keys</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.jobs).length;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">});</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> JobService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f7959b763e465ff2"> getJobService</span><span class="content-style-713f8bdf412bc6f7">({ type: </span><span class="content-style-1616ffd3d282183c">'job'</span><span class="content-style-713f8bdf412bc6f7"> });</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> FlyweightJobService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f7959b763e465ff2"> getJobService</span><span class="content-style-713f8bdf412bc6f7">({ type: </span><span class="content-style-1616ffd3d282183c">'flyweight'</span><span class="content-style-713f8bdf412bc6f7"> });</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> NUM_OF_JOBS </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 1000000</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> COMPANIES </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> [</span><span class="content-style-1616ffd3d282183c">'company 1'</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-1616ffd3d282183c">'company 2'</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-1616ffd3d282183c">'company 3'</span><span class="content-style-713f8bdf412bc6f7">];</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> TYPES </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> [</span><span class="content-style-1616ffd3d282183c">'remote'</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-1616ffd3d282183c">'hybrid'</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-1616ffd3d282183c">'office'</span><span class="content-style-713f8bdf412bc6f7">];</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> initialMemory </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> process.</span><span class="content-style-f7959b763e465ff2">memoryUsage</span><span class="content-style-713f8bdf412bc6f7">().heapUsed;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">for</span><span class="content-style-713f8bdf412bc6f7"> (</span><span class="content-style-3ed167c461e23445">let</span><span class="content-style-713f8bdf412bc6f7"> i </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 0</span><span class="content-style-713f8bdf412bc6f7">; i </span><span class="content-style-f84c197649449a06">&lt;</span><span class="content-style-713f8bdf412bc6f7"> NUM_OF_JOBS; i</span><span class="content-style-f84c197649449a06">++</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    JobService.</span><span class="content-style-f7959b763e465ff2">createJob</span><span class="content-style-713f8bdf412bc6f7">({</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        id: i,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        company: COMPANIES[Math.</span><span class="content-style-f7959b763e465ff2">floor</span><span class="content-style-713f8bdf412bc6f7">(Math.</span><span class="content-style-f7959b763e465ff2">random</span><span class="content-style-713f8bdf412bc6f7">() </span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> COMPANIES.length)],</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        type: TYPES[Math.</span><span class="content-style-f7959b763e465ff2">floor</span><span class="content-style-713f8bdf412bc6f7">(Math.</span><span class="content-style-f7959b763e465ff2">random</span><span class="content-style-713f8bdf412bc6f7">() </span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> TYPES.length)],</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        companyBenefits: </span><span class="content-style-f7959b763e465ff2">Array</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-58efcacbe1741899">10</span><span class="content-style-713f8bdf412bc6f7">).</span><span class="content-style-f7959b763e465ff2">fill</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'benefit'</span><span class="content-style-713f8bdf412bc6f7">),</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> finalMemory </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> process.</span><span class="content-style-f7959b763e465ff2">memoryUsage</span><span class="content-style-713f8bdf412bc6f7">().heapUsed;</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> usedMemory </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> (finalMemory </span><span class="content-style-f84c197649449a06">-</span><span class="content-style-713f8bdf412bc6f7"> initialMemory) </span><span class="content-style-f84c197649449a06">/</span><span class="content-style-58efcacbe1741899"> 1000000</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JobService'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">JobService.</span><span class="content-style-f7959b763e465ff2">countJobs</span><span class="content-style-713f8bdf412bc6f7">()</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> jobs created`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Used memory: </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">usedMemory</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> MB`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'-----------------------------------'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> initialMemoryFlyweight </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> process.</span><span class="content-style-f7959b763e465ff2">memoryUsage</span><span class="content-style-713f8bdf412bc6f7">().heapUsed;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">for</span><span class="content-style-713f8bdf412bc6f7"> (</span><span class="content-style-3ed167c461e23445">let</span><span class="content-style-713f8bdf412bc6f7"> i </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-58efcacbe1741899"> 0</span><span class="content-style-713f8bdf412bc6f7">; i </span><span class="content-style-f84c197649449a06">&lt;</span><span class="content-style-713f8bdf412bc6f7"> NUM_OF_JOBS; i</span><span class="content-style-f84c197649449a06">++</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    FlyweightJobService.</span><span class="content-style-f7959b763e465ff2">createJob</span><span class="content-style-713f8bdf412bc6f7">({</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        id: i,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        company: COMPANIES[Math.</span><span class="content-style-f7959b763e465ff2">floor</span><span class="content-style-713f8bdf412bc6f7">(Math.</span><span class="content-style-f7959b763e465ff2">random</span><span class="content-style-713f8bdf412bc6f7">() </span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> COMPANIES.length)],</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        type: TYPES[Math.</span><span class="content-style-f7959b763e465ff2">floor</span><span class="content-style-713f8bdf412bc6f7">(Math.</span><span class="content-style-f7959b763e465ff2">random</span><span class="content-style-713f8bdf412bc6f7">() </span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> TYPES.length)],</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        companyBenefits: </span><span class="content-style-f7959b763e465ff2">Array</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-58efcacbe1741899">10</span><span class="content-style-713f8bdf412bc6f7">).</span><span class="content-style-f7959b763e465ff2">fill</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'benefit'</span><span class="content-style-713f8bdf412bc6f7">),</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> finalMemoryFlyweight </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> process.</span><span class="content-style-f7959b763e465ff2">memoryUsage</span><span class="content-style-713f8bdf412bc6f7">().heapUsed;</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> usedMemoryFlyweight </span><span class="content-style-f84c197649449a06">=</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    (finalMemoryFlyweight </span><span class="content-style-f84c197649449a06">-</span><span class="content-style-713f8bdf412bc6f7"> initialMemoryFlyweight) </span><span class="content-style-f84c197649449a06">/</span><span class="content-style-58efcacbe1741899"> 1000000</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'FlyweightJobService'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">FlyweightJobService.</span><span class="content-style-f7959b763e465ff2">countJobs</span><span class="content-style-713f8bdf412bc6f7">()</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> jobs created`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">FlyweightFactory.</span><span class="content-style-f7959b763e465ff2">countFlyweights</span><span class="content-style-713f8bdf412bc6f7">()</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> flyweights created`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Used memory: </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">usedMemoryFlyweight</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> MB`</span><span class="content-style-713f8bdf412bc6f7">);</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Memory efficiency and performance improvement.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Added complexity.</li>
+<li>Potential loss of encapsulation, since it involves sharing state between objects.</li>
+</ul>
+<h2 id="behavioural-design-patterns"><a href="#behavioural-design-patterns">Behavioural design patterns</a></h2>
+<p>These patterns are concerned with defining how objects communicate and collaborate to achieve specific behaviors and functionalities. They focus on the assignment of responsibilities between objects and controlling the flow of communication to ensure effective cooperation towards a common goal.</p>
+<h3 id="observer-pattern"><a href="#observer-pattern">Observer pattern</a></h3>
+<p>With this pattern objects can watch and be notified of changes on an object.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.title </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> title;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Publishing job: </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.title</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">NotificationService</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    next</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Job changed - </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">job.title</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">ObserverList</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    observers </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> [];</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    subscribe</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">observer</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.observers.</span><span class="content-style-f7959b763e465ff2">push</span><span class="content-style-713f8bdf412bc6f7">(observer);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-713f8bdf412bc6f7"> () </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">            this</span><span class="content-style-713f8bdf412bc6f7">.observers </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">.observers.</span><span class="content-style-f7959b763e465ff2">filter</span><span class="content-style-713f8bdf412bc6f7">((</span><span class="content-style-a62227c02aaeb68f">obs</span><span class="content-style-713f8bdf412bc6f7">) </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">                return</span><span class="content-style-713f8bdf412bc6f7"> obs </span><span class="content-style-f84c197649449a06">!==</span><span class="content-style-713f8bdf412bc6f7"> observer;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        };</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    notifyAll</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">data</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.observers.</span><span class="content-style-f7959b763e465ff2">forEach</span><span class="content-style-713f8bdf412bc6f7">((</span><span class="content-style-a62227c02aaeb68f">observer</span><span class="content-style-713f8bdf412bc6f7">) </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            observer.</span><span class="content-style-f7959b763e465ff2">next</span><span class="content-style-713f8bdf412bc6f7">(data);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">ObservableJob</span><span class="content-style-f84c197649449a06"> extends</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-84030fe823a1f15b">Job</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">title</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        super</span><span class="content-style-713f8bdf412bc6f7">(title);</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.observers </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> ObserverList</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        super</span><span class="content-style-713f8bdf412bc6f7">.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.</span><span class="content-style-f7959b763e465ff2">signalChange</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    signalChange</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.observers.</span><span class="content-style-f7959b763e465ff2">notifyAll</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    subscribeObserver</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">observer</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">.observers.</span><span class="content-style-f7959b763e465ff2">subscribe</span><span class="content-style-713f8bdf412bc6f7">(observer);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> notificationService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> NotificationService</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> ObservableJob</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> unsubscribe </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> jsEngineerJob.</span><span class="content-style-f7959b763e465ff2">subscribeObserver</span><span class="content-style-713f8bdf412bc6f7">(notificationService);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">jsEngineerJob.</span><span class="content-style-f7959b763e465ff2">publish</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">// When done with observing we can call unsubscribe</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">unsubscribe</span><span class="content-style-713f8bdf412bc6f7">();</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Loose coupling and flexibility.</li>
+<li>Event-driven architecture.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Potential performance and order of execution issues.</li>
+</ul>
+<h3 id="mediator-pattern"><a href="#mediator-pattern">Mediator pattern</a></h3>
+<p>With this pattern we can control the communication between objects, so neither has to be coupled with others.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">JobMediator</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    applicants </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> [];</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    registerApplicant</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">applicant</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.applicants.</span><span class="content-style-f7959b763e465ff2">push</span><span class="content-style-713f8bdf412bc6f7">(applicant);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    notify</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">applicant</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">message</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.applicants.</span><span class="content-style-f7959b763e465ff2">forEach</span><span class="content-style-713f8bdf412bc6f7">((</span><span class="content-style-a62227c02aaeb68f">otherApplicant</span><span class="content-style-713f8bdf412bc6f7">) </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">            if</span><span class="content-style-713f8bdf412bc6f7"> (otherApplicant </span><span class="content-style-f84c197649449a06">!==</span><span class="content-style-713f8bdf412bc6f7"> applicant) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">                otherApplicant.</span><span class="content-style-f7959b763e465ff2">receive</span><span class="content-style-713f8bdf412bc6f7">(message);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">class</span><span class="content-style-713f8bdf412bc6f7"> </span><span class="content-style-1aecf2a108bba282">JobApplicant</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    constructor</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">name</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">mediator</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.name </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> name;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.mediator </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> mediator;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.mediator.</span><span class="content-style-f7959b763e465ff2">registerApplicant</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    apply</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">        const</span><span class="content-style-713f8bdf412bc6f7"> message </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c"> `</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.name</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> has applied for the </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">job</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> position.`</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.mediator.</span><span class="content-style-f7959b763e465ff2">notify</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">, message);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    receive</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">message</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-f84c197649449a06">${</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">.name</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> received a message: </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">message</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c">`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    }</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> jobMediator </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobMediator</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> john </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobApplicant</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'John'</span><span class="content-style-713f8bdf412bc6f7">, jobMediator);</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> alex </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f84c197649449a06"> new</span><span class="content-style-f7959b763e465ff2"> JobApplicant</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Alex'</span><span class="content-style-713f8bdf412bc6f7">, jobMediator);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">alex.</span><span class="content-style-f7959b763e465ff2">apply</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'JS Engineer'</span><span class="content-style-713f8bdf412bc6f7">);</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Decoupling and simplified communication.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Complexity and potential performance issues.</li>
+</ul>
+<h3 id="command-pattern"><a href="#command-pattern">Command pattern</a></h3>
+<p>This pattern turns a request into a stand-alone object that contains all information about the request. This transformation lets us pass requests as method arguments, delay or queue a request’s execution, and support undoable operations. It fully decouples the execution from the implementation, thus allowing less fragile implementations.</p>
+<pre class="content-style-cb21318eac4349cf" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> JobsService </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    jobs: {},</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    commands: [],</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    publish</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">job</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">`Publishing job </span><span class="content-style-f84c197649449a06">${</span><span class="content-style-713f8bdf412bc6f7">job.id</span><span class="content-style-f84c197649449a06">}</span><span class="content-style-1616ffd3d282183c"> ...`</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.jobs[job.id] </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> job;</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    clear</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Clearing all jobs ...'</span><span class="content-style-713f8bdf412bc6f7">);</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.jobs </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> {};</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    replay</span><span class="content-style-713f8bdf412bc6f7">() {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.commands.</span><span class="content-style-f7959b763e465ff2">forEach</span><span class="content-style-713f8bdf412bc6f7">(({ </span><span class="content-style-a62227c02aaeb68f">name</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">args</span><span class="content-style-713f8bdf412bc6f7"> }) </span><span class="content-style-3ed167c461e23445">=&gt;</span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">            this</span><span class="content-style-713f8bdf412bc6f7">.</span><span class="content-style-f7959b763e465ff2">executeNoLog</span><span class="content-style-713f8bdf412bc6f7">(name, args);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    execute</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">name</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-a62227c02aaeb68f">args</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-272654e6a511cbe6">        this</span><span class="content-style-713f8bdf412bc6f7">.commands.</span><span class="content-style-f7959b763e465ff2">push</span><span class="content-style-713f8bdf412bc6f7">({</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            name,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">            args,</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">        });</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">[name]?.</span><span class="content-style-f7959b763e465ff2">apply</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">, args);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">    executeNoLog</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-a62227c02aaeb68f">name</span><span class="content-style-713f8bdf412bc6f7">, </span><span class="content-style-a62227c02aaeb68f">args</span><span class="content-style-713f8bdf412bc6f7">) {</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">        return</span><span class="content-style-272654e6a511cbe6"> this</span><span class="content-style-713f8bdf412bc6f7">[name]?.</span><span class="content-style-f7959b763e465ff2">apply</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-272654e6a511cbe6">this</span><span class="content-style-713f8bdf412bc6f7">, args);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    },</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">JobsService.</span><span class="content-style-f7959b763e465ff2">execute</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'publish'</span><span class="content-style-713f8bdf412bc6f7">, { id: </span><span class="content-style-58efcacbe1741899">1</span><span class="content-style-713f8bdf412bc6f7">, title: </span><span class="content-style-1616ffd3d282183c">'Job 1'</span><span class="content-style-713f8bdf412bc6f7"> });</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">JobsService.</span><span class="content-style-f7959b763e465ff2">execute</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'publish'</span><span class="content-style-713f8bdf412bc6f7">, { id: </span><span class="content-style-58efcacbe1741899">2</span><span class="content-style-713f8bdf412bc6f7">, title: </span><span class="content-style-1616ffd3d282183c">'Job 2'</span><span class="content-style-713f8bdf412bc6f7"> });</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Jobs after publishing'</span><span class="content-style-713f8bdf412bc6f7">, JobsService.jobs);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">JobsService.</span><span class="content-style-f7959b763e465ff2">clear</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Jobs after clearing'</span><span class="content-style-713f8bdf412bc6f7">, JobsService.jobs);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">JobsService.</span><span class="content-style-f7959b763e465ff2">replay</span><span class="content-style-713f8bdf412bc6f7">();</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">console.</span><span class="content-style-f7959b763e465ff2">log</span><span class="content-style-713f8bdf412bc6f7">(</span><span class="content-style-1616ffd3d282183c">'Jobs after replaying'</span><span class="content-style-713f8bdf412bc6f7">, JobsService.jobs);</span></span></code></pre>
+<p><strong>Pros</strong>:</p>
+<ul>
+<li>Decoupling of caller and receiver.</li>
+<li>Undoable operations.</li>
+<li>Support for queuing operations.</li>
+</ul>
+<p><strong>Cons</strong>:</p>
+<ul>
+<li>Can be challenging to handle more complex scenarios.</li>
+</ul>
+<h2 id="one-last-thing"><a href="#one-last-thing">One last thing</a></h2>
+<p>Some resources I have found helpful regarding design patterns are:</p>
+<ul>
+<li><a target="_blank" rel="nofollow" href="https://refactoring.guru/design-patterns">Design Patterns - Refactoring Guru</a></li>
+<li><a target="_blank" rel="nofollow" href="https://refactoring.guru/design-patterns/typescript">Design patterns in TS</a></li>
+<li><a target="_blank" rel="nofollow" href="https://github.com/DovAmir/awesome-design-patterns">Awesome Design Patterns</a></li>
+<li><a target="_blank" rel="nofollow" href="https://www.patterns.dev/posts#design-patterns">Learning JS Design Patterns</a></li>
+</ul>
+<p>Thank you for reading.</p>

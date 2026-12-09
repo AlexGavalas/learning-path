@@ -1,0 +1,172 @@
+<h1 id="shell"><a href="#shell">Shell</a></h1>
+<p>Some CLI tools I use daily are</p>
+<ul>
+<li><a href="https://github.com/sharkdp/bat" rel="nofollow" target="_blank">bat</a> - Better <code>cat</code>, supports syntax highlighting</li>
+<li><a href="https://github.com/lsd-rs/lsd" rel="nofollow" target="_blank">lsd</a> - Better <code>ls</code></li>
+<li><a href="https://github.com/jqlang/jq" rel="nofollow" target="_blank">jq</a> - JSON processor</li>
+<li><a href="https://github.com/jkfran/killport" rel="nofollow" target="_blank">killport</a> - Kill a process running on a specific port</li>
+<li><a href="https://github.com/cli/cli" rel="nofollow" target="_blank">gh</a> - The Github CLI</li>
+<li><a href="https://github.com/jdx/mise" rel="nofollow" target="_blank">mise</a> - Install various versions of the same tool</li>
+<li><a href="https://github.com/atuinsh/atuin" rel="nofollow" target="_blank">atuin</a> - Shell history</li>
+<li><a href="https://github.com/starship/starship" rel="nofollow" target="_blank">starship</a> - Custom shell prompt</li>
+<li><a href="https://github.com/BurntSushi/ripgrep" rel="nofollow" target="_blank">ripgrep</a> - Recursive grep</li>
+</ul>
+<p><code>.zshrc</code></p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="zsh"><code><span class="line"><span class="content-style-692e09d8ab1581e0"># Setup history</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">HISTFILE</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">$HOME</span><span class="content-style-1616ffd3d282183c">/.zsh_history"</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">HISTSIZE</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">10000000</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">SAVEHIST</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">10000000</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">HISTORY_IGNORE</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"(l|ls|cd|pwd)*"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># https://zsh.sourceforge.io/Doc/Release/Options.html (16.2.4 History)</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> EXTENDED_HISTORY</span><span class="content-style-692e09d8ab1581e0">         # Write the history file in the ':start:elapsed;command' format.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> SHARE_HISTORY</span><span class="content-style-692e09d8ab1581e0">            # Share history between all sessions.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_IGNORE_DUPS</span><span class="content-style-692e09d8ab1581e0">         # Do not record an event that was just recorded again.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_IGNORE_ALL_DUPS</span><span class="content-style-692e09d8ab1581e0">     # Delete an old recorded event if a new event is a duplicate.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_SAVE_NO_DUPS</span><span class="content-style-692e09d8ab1581e0">        # Do not write a duplicate event to the history file.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_VERIFY</span><span class="content-style-692e09d8ab1581e0">              # Do not execute immediately upon history expansion.</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> INC_APPEND_HISTORY_TIME</span><span class="content-style-692e09d8ab1581e0">  # append to history file with timestamps</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_NO_STORE</span><span class="content-style-692e09d8ab1581e0">            # Don't store history commands</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> HIST_REDUCE_BLANKS</span><span class="content-style-692e09d8ab1581e0">       # Remove superfluous blanks from each command line being added to the history.</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Path to your oh-my-zsh installation</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-713f8bdf412bc6f7"> ZSH</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">$HOME</span><span class="content-style-1616ffd3d282183c">/.oh-my-zsh"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">zstyle</span><span class="content-style-1616ffd3d282183c"> ':omz:update'</span><span class="content-style-1616ffd3d282183c"> mode</span><span class="content-style-1616ffd3d282183c"> reminder</span><span class="content-style-692e09d8ab1581e0"> # Remind me to update when it's time</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">zstyle</span><span class="content-style-1616ffd3d282183c"> ':omz:update'</span><span class="content-style-1616ffd3d282183c"> frequency</span><span class="content-style-58efcacbe1741899"> 14</span><span class="content-style-692e09d8ab1581e0">  # Once every 14 days</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Disable auto-setting terminal title</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">DISABLE_AUTO_TITLE</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"true"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># homebrew</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">eval</span><span class="content-style-1616ffd3d282183c"> "$(</span><span class="content-style-f7959b763e465ff2">/opt/homebrew/bin/brew</span><span class="content-style-1616ffd3d282183c"> shellenv)"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">source</span><span class="content-style-713f8bdf412bc6f7"> $ZSH</span><span class="content-style-1616ffd3d282183c">/oh-my-zsh.sh</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Add deno completions to search path</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">if</span><span class="content-style-713f8bdf412bc6f7"> [[ </span><span class="content-style-1616ffd3d282183c">":</span><span class="content-style-713f8bdf412bc6f7">$FPATH</span><span class="content-style-1616ffd3d282183c">:"</span><span class="content-style-f84c197649449a06"> !=</span><span class="content-style-f84c197649449a06"> *</span><span class="content-style-1616ffd3d282183c">":~/completions:"</span><span class="content-style-f84c197649449a06">*</span><span class="content-style-713f8bdf412bc6f7"> ]]; </span><span class="content-style-f84c197649449a06">then</span><span class="content-style-f84c197649449a06"> export</span><span class="content-style-713f8bdf412bc6f7"> FPATH</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"~/completions:</span><span class="content-style-713f8bdf412bc6f7">$FPATH</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">; </span><span class="content-style-f84c197649449a06">fi</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">source</span><span class="content-style-1616ffd3d282183c"> ~/.deno/env</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Preferred editor for local and remote sessions</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-713f8bdf412bc6f7"> EDITOR</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">'nvim'</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Enables interactive shell comments i.e. comment lines starting with #</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">setopt</span><span class="content-style-1616ffd3d282183c"> interactivecomments</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Aliases</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">alias</span><span class="content-style-713f8bdf412bc6f7"> ls</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"lsd"</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">alias</span><span class="content-style-713f8bdf412bc6f7"> l</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"ls -l"</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">alias</span><span class="content-style-713f8bdf412bc6f7"> sort_size</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"du -hcd1 | sort -hr"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Sign commits with GPG</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-713f8bdf412bc6f7"> GPG_TTY</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7">$(</span><span class="content-style-f7959b763e465ff2">tty</span><span class="content-style-713f8bdf412bc6f7">)</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Make local node_modules binaries easier to run by adding them to the PATH</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">LOCAL_NODE_MODULES</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"./node_modules/.bin"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Go binaries</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">GO_BINARIES</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"</span><span class="content-style-713f8bdf412bc6f7">$HOME</span><span class="content-style-1616ffd3d282183c">/go/bin"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">BINARY_PATHS</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7">(</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">  $LOCAL_NODE_MODULES</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">  $GO_BINARIES</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">)</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Concatenate and export binary paths</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-713f8bdf412bc6f7"> PATH</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"${(</span><span class="content-style-713f8bdf412bc6f7">j</span><span class="content-style-f84c197649449a06">/:/</span><span class="content-style-1616ffd3d282183c">)</span><span class="content-style-713f8bdf412bc6f7">BINARY_PATHS</span><span class="content-style-1616ffd3d282183c">}:</span><span class="content-style-713f8bdf412bc6f7">$PATH</span><span class="content-style-1616ffd3d282183c">"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Init staship</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">eval</span><span class="content-style-1616ffd3d282183c"> "$(</span><span class="content-style-f7959b763e465ff2">starship</span><span class="content-style-1616ffd3d282183c"> init zsh)"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Init atuin</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">eval</span><span class="content-style-1616ffd3d282183c"> "$(</span><span class="content-style-f7959b763e465ff2">atuin</span><span class="content-style-1616ffd3d282183c"> init zsh)"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># zinit</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">source</span><span class="content-style-1616ffd3d282183c"> "</span><span class="content-style-713f8bdf412bc6f7">$HOME</span><span class="content-style-1616ffd3d282183c">/.local/share/zinit/zinit.git/zinit.zsh"</span></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">autoload</span><span class="content-style-58efcacbe1741899"> -Uz</span><span class="content-style-1616ffd3d282183c"> _zinit</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># load plugins with zinit</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">zinit</span><span class="content-style-1616ffd3d282183c"> snippet</span><span class="content-style-1616ffd3d282183c"> OMZP::git</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">zinit</span><span class="content-style-1616ffd3d282183c"> light</span><span class="content-style-1616ffd3d282183c"> zsh-users/zsh-autosuggestions</span></span>
+<span class="line"><span class="content-style-f7959b763e465ff2">zinit</span><span class="content-style-1616ffd3d282183c"> light</span><span class="content-style-1616ffd3d282183c"> zsh-users/zsh-syntax-highlighting</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-1ae2d34194b83560">eval</span><span class="content-style-1616ffd3d282183c"> "$(</span><span class="content-style-f7959b763e465ff2">mise</span><span class="content-style-1616ffd3d282183c"> activate zsh)"</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># On setup</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># mise settings add idiomatic_version_file_enable_tools node</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0"># Set language to English</span></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-713f8bdf412bc6f7"> LANG</span><span class="content-style-f84c197649449a06">=</span><span class="content-style-1616ffd3d282183c">"en_US.UTF-8"</span></span></code></pre>
+<h2 id="git"><a href="#git">git</a></h2>
+<p><code>~/.gitconfig</code></p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="toml"><code><span class="line"><span class="content-style-713f8bdf412bc6f7">[alias]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # one character for easier use of this frequent used command</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    s = s</span><span class="content-style-9688d6d789bd99de">tatus</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # prettier git log</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    lg = l</span><span class="content-style-9688d6d789bd99de">og --color --graph </span><span class="content-style-713f8bdf412bc6f7">--pretty=f</span><span class="content-style-9688d6d789bd99de">ormat:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)&#x3C;%an>%Creset' --abbrev-commit</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # find the remote urls of a repository</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    gh-url = r</span><span class="content-style-9688d6d789bd99de">emote get-url --all origin</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # fetch everything</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    sync = f</span><span class="content-style-9688d6d789bd99de">etch --all --tags --prune</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # some rough git statistics for your user in a defined time period</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    stats = </span><span class="content-style-1616ffd3d282183c">"!git log --author=$(git config user.email) --since=</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">$SINCE:-1 year ago</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c"> --until=</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">$UNTIL:-now</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c"> --pretty=tformat: --numstat | egrep -v '__snapshots__|.json|.yml' | awk '{ add += $1; subs += $2; loc += $1 - $2 } END { printf </span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">Added lines</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">t%s</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">nRemoved lines</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">t%s</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">nTotal lines</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">t%s</span><span class="content-style-58efcacbe1741899">\\</span><span class="content-style-1616ffd3d282183c">n</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">, add, subs, loc }'"</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # remove all branches that are already merged into master</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    remove-gone-branches = </span><span class="content-style-1616ffd3d282183c">"!git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D"</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # commits not in master</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    compare-with-master = l</span><span class="content-style-9688d6d789bd99de">g origin/master..HEAD</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # easier rebase a branch</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    rebase-onto = </span><span class="content-style-1616ffd3d282183c">"!f() { git rebase --onto=</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">$1</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c"> $(git merge-base --fork-point </span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">$1</span><span class="content-style-58efcacbe1741899">\"</span><span class="content-style-1616ffd3d282183c">); }; f"</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # show diff using https://github.com/wilfred/difftastic</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    show-ext = s</span><span class="content-style-9688d6d789bd99de">how --ext-diff</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # get the latest tag</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    latest-tag = !</span><span class="content-style-9688d6d789bd99de">git fetch --quiet --all &#x26;&#x26; git describe --tags </span><span class="content-style-713f8bdf412bc6f7">--abbrev=</span><span class="content-style-58efcacbe1741899">0</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # stash all except a specific path</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    stash-excluding = </span><span class="content-style-1616ffd3d282183c">"!f() { git stash push --include-untracked -- :!$1; }; f"</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # git blame ignoring whitespace and moving</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    deep-blame = b</span><span class="content-style-9688d6d789bd99de">lame -w -C</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[core]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # silence pager if output fits on one screen</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    pager = l</span><span class="content-style-9688d6d789bd99de">ess -quit-if-one-screen --no-init</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[init]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # use main as default branch</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    defaultBranch = m</span><span class="content-style-9688d6d789bd99de">ain</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[push]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # no need to manually set upstream</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    autoSetupRemote = </span><span class="content-style-58efcacbe1741899">true</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # also push tags by default</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    followTags = </span><span class="content-style-58efcacbe1741899">true</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[pager]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # do not paginate branch output</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    branch = </span><span class="content-style-58efcacbe1741899">false</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[diff]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # use https://github.com/wilfred/difftastic for prettier git diff</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    external = d</span><span class="content-style-9688d6d789bd99de">ifft</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[rebase]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # auto stash changes before rebase</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    autoStash = </span><span class="content-style-58efcacbe1741899">true</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[rerere]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # enable rerere for easier conflict resolution</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    enabled = </span><span class="content-style-58efcacbe1741899">true</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[help]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # prompt for a similar command when you make a typo</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    autocorrect = p</span><span class="content-style-9688d6d789bd99de">rompt</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[branch]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # sort branch output by committer date</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    sort = -</span><span class="content-style-9688d6d789bd99de">committerdate</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">[includeIf "gitdir:~/personal/"]</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    # include another gitconfig for personal projects</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    path = </span><span class="content-style-1616ffd3d282183c">"~/.personal_gitconfig"</span></span></code></pre>
+<h2 id="applications"><a href="#applications">Applications</a></h2>
+<ul>
+<li><a href="https://github.com/ghostty-org/ghostty" rel="nofollow" target="_blank">ghostty</a> - Terminal</li>
+<li><a href="https://github.com/twpayne/chezmoi" rel="nofollow" target="_blank">chezmoi</a> - Config file management</li>
+<li><a href="https://zen-browser.app" rel="nofollow" target="_blank">Zen</a> - Browser</li>
+<li><a href="https://cursor.com" rel="nofollow" target="_blank">Cursor</a> and <a href="https://zed.dev" rel="nofollow" target="_blank">Zed</a> - IDE</li>
+<li><a href="https://raycast.com" rel="nofollow" target="_blank">Raycast</a> - Productivity tool, Spotlight replacement</li>
+<li><a href="https://rectangleapp.com" rel="nofollow" target="_blank">Rectangle</a> - Window management</li>
+<li><a href="https://github.com/keycastr/keycastr" rel="nofollow" target="_blank">Keycastr</a> - Keystroke visualizer</li>
+<li><a href="https://github.com/erictli/scratch" rel="nofollow" target="_blank">Scratch</a> - Note taking</li>
+</ul>

@@ -1,0 +1,50 @@
+<p>Lesson watched on Pluralsight (<a href="https://app.pluralsight.com/library/courses/secure-coding-preventing-sensitive-data-exposure/table-of-contents" rel="nofollow" target="_blank">link</a>).</p>
+<p>Data can be grouped into three categories.</p>
+<p>Application data (e.g. configuration, byproducts like logging data), user data (e.g. personal identifying information) and data protecting data (e.g. passwords and access control lists).</p>
+<p>Not all data are considered sensitive, like generic user data, logging data that do not leak sensitive information. OWASP defines sensitive data as any data that can be used to identify a user, e.g. name, address, financial information, username.</p>
+<h2 id="attack-surface-analysis"><a href="#attack-surface-analysis">Attack surface analysis</a></h2>
+<p>We need to identify points (attack vectors) of possible vulnerabilities.</p>
+<p>In a web application there are two main attack vectors. Data in-transit, meaning the connections between the components (e.g. HTTP endpoints), and data at rest, meaning files or software (e.g. database files or the browser).</p>
+<h2 id="attacking-the-web-application"><a href="#attacking-the-web-application">Attacking the web application</a></h2>
+<p>Sensitive data can be either plaintext or encrypted.</p>
+<h3 id="data-in-transit-attack---man-in-the-middle"><a href="#data-in-transit-attack---man-in-the-middle">Data in-transit attack - Man-in-the-middle</a></h3>
+<p>The attacker could be either in the middle intercepting and forwarding traffic (has control), or sniffing the network for traffic (does not have control). One could do this by DNS spoofing or highjacking a wifi router.</p>
+<p>TLS encrypts HTTP requests before the TCP layer. HTTP over TLS is commonly called <em>HTTPS</em>.</p>
+<p>A basic step for the browser is to match the address the user navigates to with the subject of its certificate. It also makes sure the certificate is not expired and that it was issued by a trusted authority. When any of the certificate checks fail, the browser will inform the user that they may not communicate with the intended web application.</p>
+<h4 id="owasp-recommendations-"><a href="#owasp-recommendations-">OWASP recommendations 🔒</a></h4>
+<ul>
+<li>Keep sensitive data out of the URL. Browsers keep the URL in their history</li>
+<li>Use a <code>no-referrer</code> directive on linked resources</li>
+<li>Have TLS everywhere</li>
+<li>Use strong ciphers</li>
+</ul>
+<h2 id="attacking-the-web-browser"><a href="#attacking-the-web-browser">Attacking the web browser</a></h2>
+<h3 id="certificates-attack"><a href="#certificates-attack">Certificates attack</a></h3>
+<p>“Which Directory?” problem is when the browser cannot find the next certificate in the chain.</p>
+<h4 id="owasp-recommendations--1"><a href="#owasp-recommendations--1">OWASP recommendations 🔒</a></h4>
+<ul>
+<li>Public key pinning</li>
+<li>Use a large key size (at least 2048 bits) to generate the certificate</li>
+<li>Use multiple domain certificates</li>
+<li>Be aware of wildcard certificates</li>
+<li>Don’t use self signed certificates</li>
+</ul>
+<h3 id="protocol-downgrading-attack"><a href="#protocol-downgrading-attack">Protocol downgrading attack</a></h3>
+<p>When an HTTPS application still sends some traffic over plain HTTP, it can expose any sensitive information (e.g. session cookies).</p>
+<p>The header <code>HTTP Strict-Transport-Security</code> (<code>HSTS</code>), indicates to the browser that it should never communicate over plain HTTP. This should be sent in at least one request over HTTPS and the certificate must be valid. Then the browser will try to upgrade any plain HTTP requests to HTTPS.</p>
+<h2 id="attacking-data-at-rest"><a href="#attacking-data-at-rest">Attacking data at rest</a></h2>
+<h3 id="password-attacks"><a href="#password-attacks">Password attacks</a></h3>
+<ul>
+<li>Brute force attack: any possible variations are tried</li>
+<li>Dictionary attack: any possible variations are tried, but are limited to specific words from the dictionary</li>
+<li>Rainbow tables: attempting to match the hash before attempting to login</li>
+</ul>
+<p>Brute force and dictionary are impractical, if a rate limit/restriction on failed attempts is in place. These attacks work on unsalted hashes.</p>
+<h3 id="salted-hashes"><a href="#salted-hashes">Salted hashes</a></h3>
+<p>Salting is to prepend or append a fixed length random value to the user password, and using the result as an input to the hashing function. Each credential should have a unique salt.</p>
+<p>We can make the hashing function run as slow as possible to make it difficult for an attacker to perform a brute force attack.</p>
+<h4 id="owasp-recommendations--2"><a href="#owasp-recommendations--2">OWASP recommendations 🔒</a></h4>
+<ul>
+<li>Recommended hash functions: Argon2, PBKDF2, Scrypt, Bcrypt, HMACs</li>
+<li>Set a maximum length for passwords (e.g. 160 characters), without limiting the character set</li>
+</ul>

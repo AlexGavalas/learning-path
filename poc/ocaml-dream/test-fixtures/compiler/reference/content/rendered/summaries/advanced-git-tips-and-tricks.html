@@ -1,0 +1,11 @@
+<p>Lesson watched on Pluralsight (<a href="https://app.pluralsight.com/library/courses/git-advanced-tips-tricks/table-of-contents" rel="nofollow" target="_blank">link</a>).</p>
+<p>I learned that you can search for commits that changed a specific function with</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">git</span><span class="content-style-1616ffd3d282183c"> log</span><span class="content-style-58efcacbe1741899"> -L:function:file</span></span></code></pre>
+<p>It knows which parser to use based on either the builtin defaults or the <code>.gitattributes</code> configuration.</p>
+<p>You can also search for commits that contain a pattern in a modified line:</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="bash"><code><span class="line"><span class="content-style-f7959b763e465ff2">git</span><span class="content-style-1616ffd3d282183c"> log</span><span class="content-style-58efcacbe1741899"> -G</span><span class="content-style-1616ffd3d282183c"> ".*pattern.*"</span></span></code></pre>
+<p>or use <code>-S</code> to search only in lines added or removed.</p>
+<p>The previous can also be applied to <code>git blame</code>:</p>
+<p><code>git blame file -L10,20</code> to use line ranges.
+<code>git blame file -L:function</code> for function blame.</p>
+<p>A nice little known command is <code>git rerere</code> to reuse a conflict resolutions.</p>

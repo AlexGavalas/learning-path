@@ -1,0 +1,52 @@
+{
+    "files": [
+        {
+            "digest": "76ae3866565296bcc40145cfcfc2f1317cbc0dfdae8eefc9f2ab4a0ee9cadee6",
+            "path": "favicons/android-chrome-192x192.png"
+        },
+        {
+            "digest": "1d10d2c23fad3be5c89b9ef230f2122757910a4211e49b6432ecd06713ee756c",
+            "path": "favicons/android-chrome-512x512.png"
+        },
+        {
+            "digest": "dc20f4ac33be39fc45695566bcb8c54da5636c01b3ad5161c84110a9b9ce980f",
+            "path": "favicons/apple-touch-icon.png"
+        },
+        {
+            "digest": "9efc9a028775269445761e86099bb12f3a8652c64110a3201acbf59293e3c5cf",
+            "path": "favicons/favicon-16x16.png"
+        },
+        {
+            "digest": "c2e04b7b322ad7d4a39fe6a3d7ea50332c7092f4b55e13e848d49a90b067224b",
+            "path": "favicons/favicon-32x32.png"
+        },
+        {
+            "digest": "ecff95348865a3ddd75d42913007b113c8fd81842a446e36b52cd7737400ebea",
+            "path": "favicons/favicon.ico"
+        },
+        {
+            "digest": "183d5e6a45fdf7386ea0df662d5a419928a37655981acbd6e93e122820aed8ae",
+            "path": "images/profile.jpg"
+        },
+        {
+            "digest": "ed1196deaeadc886fe5ae2ae495f6a4aa2c055a8276a78edd62b5fe870a51145",
+            "path": "images/splash.jpg"
+        },
+        {
+            "digest": "01e95b6d655c5ca3de21aa0d80bce3b20836bf0f65f431d419537d7d8f667c52",
+            "path": "manifest.json"
+        },
+        {
+            "digest": "29f2059639e0b5b1bcbb26374a9d22036a4ac1fbc62dd8ca7d6a59e7304f3af2",
+            "path": "moon.svg"
+        },
+        {
+            "digest": "61f5df376c08098be57508bdecc67ffcf278d9ad7d10353a6bc86929a363d549",
+            "path": "opensearch.xml"
+        },
+        {
+            "digest": "034b20adde4b6382567dd3bc7ff3ece14cef5f7053aa120426f33166feccbf1e",
+            "path": "sun.svg"
+        }
+    ]
+}

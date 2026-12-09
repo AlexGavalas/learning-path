@@ -1,0 +1,78 @@
+--- a/vendor/ocaml-textmate-language/src/tokenizer.ml
++++ b/vendor/ocaml-textmate-language/src/tokenizer.ml
+@@ -129,7 +129,7 @@
+       | char, true ->
+           if char >= '0' && char <= '9' then (
+             let idx = Char.code char - Char.code '0' in
+-            if idx < num_beg_captures then
++            if idx <= num_beg_captures then
+               let beg = Oniguruma.Region.capture_beg region idx in
+               let end_ = Oniguruma.Region.capture_end region idx in
+               if beg <> -1 then insert_capture buf line beg end_
+@@ -195,7 +195,7 @@
+             else
+               let beg = Oniguruma.Region.capture_beg region idx in
+               let end_ = Oniguruma.Region.capture_end region idx in
+-              if beg = -1 || beg = end_ then
++              if beg = -1 || beg = end_ || beg >= mat_end || end_ <= mat_start then
+                 acc
+               else if
+                 capture.capture_name = None && capture.capture_patterns = []
+@@ -242,7 +242,10 @@
+         in
+         let cap_start = max cap_start start in
+         let cap_end = min cap_end mat_end in
+-        if capture.capture_patterns <> [] then
++        if cap_end <= cap_start then
++          (prev_idx, start, stack, tokens)
++        else if capture.capture_patterns <> [] then
++          let prev_idx, tokens, stack = pop prev_idx cap_start tokens stack in
+           let cap_scopes =
+             add_scopes scopes [ default; capture.capture_name ]
+           in
+@@ -337,12 +340,15 @@
+         child_patterns
+       @ collect_candidates ~t ~base_grammar ~scope repos cur_grammar pats
+   | Include_scope name :: pats -> (
++      let name, key = match String.index_opt name '#' with
++        | None -> name, None
++        | Some index -> String.sub name 0 index, Some (String.sub name (index + 1) (String.length name - index - 1)) in
+       match find_by_scope_name t name with
+       | None ->
+           collect_candidates ~t ~base_grammar ~scope repos cur_grammar pats
+       | Some g ->
+           collect_candidates ~t ~base_grammar ~scope [ g.repository ] g
+-            g.patterns
++            (match key with None -> g.patterns | Some key -> [Include_local key])
+           @ collect_candidates ~t ~base_grammar ~scope repos cur_grammar pats
+     )
+   | Include_base :: pats ->
+@@ -710,16 +716,7 @@
+     match_line ~t ~grammar ~stack:[ se ] ~anchor:(Some pos) ~pos ~toks:[]
+       ~line:sub_line patterns
+   in
+-  let rec take_until_pos = function
+-    | [] ->
+-        []
+-    | tok :: rest ->
+-        if tok.ending <= pos then
+-          []
+-        else
+-          tok :: take_until_pos rest
+-  in
+-  remove_empties (take_until_pos sub_toks) @ toks
++  remove_empties (List.filter (fun tok -> tok.ending > pos) sub_toks) @ toks
+ 
+ let () = retokenize_ref := retokenize_line
+ 
+--- a/vendor/ocaml-textmate-language/src/common.ml
++++ b/vendor/ocaml-textmate-language/src/common.ml
+@@ -110,7 +110,7 @@
+ 
+ let compile_regex ?error_context re =
+   match
+-    Oniguruma.create re Oniguruma.Options.none Oniguruma.Encoding.utf8
++    Oniguruma.create re Oniguruma.Options.capture_group Oniguruma.Encoding.utf8
+       Oniguruma.Syntax.default
+   with
+   | Ok re ->

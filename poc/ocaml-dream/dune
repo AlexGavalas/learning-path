@@ -1,0 +1,76 @@
+(executable
+ (name main)
+ (modules main content site assets search settings)
+ (libraries dream yojson uri str unix sqlite3))
+
+(test
+ (name search_test)
+ (modules search_test search)
+ (libraries sqlite3 unix))
+
+(executable
+ (name artifact)
+ (modules artifact)
+ (libraries native_compiler))
+
+(test
+ (name artifact_test)
+ (modules artifact_test)
+ (libraries artifact_support_lib))
+
+(test
+ (name workflow_test)
+ (modules workflow_test)
+ (libraries publishing))
+
+(library
+ (name publishing)
+ (wrapped false)
+ (modules workflow)
+ (libraries unix str))
+
+(executable
+ (name workflow_cli)
+ (modules workflow_cli)
+ (libraries publishing))
+
+(library
+ (name artifact_support_lib)
+ (wrapped false)
+ (modules artifact_support)
+ (libraries yojson sqlite3 digestif unix))
+
+(library
+ (name native_compiler)
+ (wrapped false)
+ (modules compiler_util compiler_typography compiler_frontmatter compiler_highlight compiler_mdx compiler_markdown compiler_export)
+ (libraries artifact_support_lib cmarkit yaml ochre lambdasoup uutf uucp str unix))
+
+(executable
+ (name compile)
+ (modules compile)
+ (libraries native_compiler))
+
+(test
+ (name compiler_test)
+ (modules compiler_test)
+ (libraries native_compiler)
+ (deps (source_tree compiler-data)))
+
+(library
+ (name development_support)
+ (wrapped false)
+ (modules development)
+ (libraries unix))
+
+(executable
+ (name dev_cli)
+ (modules dev_cli)
+ (libraries development_support))
+
+(test
+ (name development_test)
+ (modules development_test)
+ (libraries development_support publishing artifact_support_lib))
+
+(dirs :standard \ browser-tests)

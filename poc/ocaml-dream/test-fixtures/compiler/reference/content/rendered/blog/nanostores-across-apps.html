@@ -1,0 +1,51 @@
+<p>This is an experimentation to see how we could share state across entirely different applications. In our example below we showcase this with two separate applications, in Vue and React. To achieve this we will use <a href="https://github.com/nanostores/nanostores" rel="nofollow" target="_blank">nanostores</a>, a small state manager with many integrations. This is also enabled by Astro, which makes it really easy to run different libraries in the same page, but this is not the main point here.</p>
+<p>A look at the final demo result below. You can also check the demo code <a href="https://github.com/AlexGavalas/learning-path/tree/baa39348aad04f51c07672326f8d42d929a9580e/src/components/demo/nanostores" rel="nofollow" target="_blank">here</a>. Focus the next block and use the arrow keys to move the circle around and between the two applications. The shared state is the position of the circle.</p>
+<p>The interactive Nanostores demo requires JavaScript. The complete explanation and source examples below work without it. <a href="https://stackblitz.com/edit/vitejs-vite-yglqkskh?view=preview" rel="nofollow" target="_blank">Open the optional interactive demo on StackBlitz</a></p>
+<iframe allow="cross-origin-isolated" class="stackblitz-embed" loading="lazy" sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts" src="https://stackblitz.com/edit/vitejs-vite-yglqkskh?ctl=1&#x26;embed=1&#x26;hideExplorer=1&#x26;hideNavigation=1&#x26;view=preview&#x26;corp=1" title="Nanostores demo"></iframe>
+<br>
+<br>
+<p>So let’s dive in to see how this works and start by creating a store:</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-f84c197649449a06">import</span><span class="content-style-713f8bdf412bc6f7"> { atom } </span><span class="content-style-f84c197649449a06">from</span><span class="content-style-1616ffd3d282183c"> 'nanostores'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">export</span><span class="content-style-3ed167c461e23445"> const</span><span class="content-style-713f8bdf412bc6f7"> $activeCell </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f7959b763e465ff2"> atom</span><span class="content-style-713f8bdf412bc6f7">({ x: </span><span class="content-style-58efcacbe1741899">0</span><span class="content-style-713f8bdf412bc6f7">, y: </span><span class="content-style-58efcacbe1741899">0</span><span class="content-style-713f8bdf412bc6f7"> });</span></span></code></pre>
+<p>With <code>nanostores</code> we create atoms, i.e. small pieces of state that can be used on their own or together to compute some value based on other atoms. We can now use this store in a React component</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="jsx"><code><span class="line"><span class="content-style-f84c197649449a06">import</span><span class="content-style-713f8bdf412bc6f7"> { useStore } </span><span class="content-style-f84c197649449a06">from</span><span class="content-style-1616ffd3d282183c"> '@nanostores/react'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">import</span><span class="content-style-713f8bdf412bc6f7"> { $activeCell } </span><span class="content-style-f84c197649449a06">from</span><span class="content-style-1616ffd3d282183c"> './store'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-f7959b763e465ff2"> Board</span><span class="content-style-f84c197649449a06"> =</span><span class="content-style-713f8bdf412bc6f7"> () </span><span class="content-style-3ed167c461e23445">=></span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    const</span><span class="content-style-713f8bdf412bc6f7"> cell </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f7959b763e465ff2"> useStore</span><span class="content-style-713f8bdf412bc6f7">($activeCell);</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">    return</span><span class="content-style-713f8bdf412bc6f7"> (</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">        // ...</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    );</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span></code></pre>
+<p>and a Vue component</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="vue"><code><span class="line"><span class="content-style-713f8bdf412bc6f7">&#x3C;</span><span class="content-style-f84c197649449a06">script</span><span class="content-style-f7959b763e465ff2"> setup</span><span class="content-style-713f8bdf412bc6f7">></span></span>
+<span class="line"><span class="content-style-f84c197649449a06">import</span><span class="content-style-713f8bdf412bc6f7"> { useStore } </span><span class="content-style-f84c197649449a06">from</span><span class="content-style-1616ffd3d282183c"> '@nanostores/vue'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-f84c197649449a06">import</span><span class="content-style-713f8bdf412bc6f7"> { $activeCell } </span><span class="content-style-f84c197649449a06">from</span><span class="content-style-1616ffd3d282183c"> './store'</span><span class="content-style-713f8bdf412bc6f7">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-713f8bdf412bc6f7"> cell </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-f7959b763e465ff2"> useStore</span><span class="content-style-713f8bdf412bc6f7">($activeCell);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&#x3C;/</span><span class="content-style-f84c197649449a06">script</span><span class="content-style-713f8bdf412bc6f7">></span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&#x3C;</span><span class="content-style-f84c197649449a06">template</span><span class="content-style-713f8bdf412bc6f7">></span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    &#x3C;!-- ... --></span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">&#x3C;/</span><span class="content-style-f84c197649449a06">template</span><span class="content-style-713f8bdf412bc6f7">></span></span></code></pre>
+<p>and they will share the same state. 🔥 To update the state we compute the new value and set it in the atom. Note that we have to set a new reference for object types.</p>
+<pre class="content-style-b73ad770bcfab2a6" tabindex="0" data-language="js"><code><span class="line"><span class="content-style-3ed167c461e23445">const</span><span class="content-style-f7959b763e465ff2"> updateCell</span><span class="content-style-f84c197649449a06"> =</span><span class="content-style-713f8bdf412bc6f7"> () </span><span class="content-style-3ed167c461e23445">=></span><span class="content-style-713f8bdf412bc6f7"> {</span></span>
+<span class="line"><span class="content-style-3ed167c461e23445">    const</span><span class="content-style-713f8bdf412bc6f7"> newCell </span><span class="content-style-f84c197649449a06">=</span><span class="content-style-713f8bdf412bc6f7"> { </span><span class="content-style-f84c197649449a06">...</span><span class="content-style-713f8bdf412bc6f7">$activeCell.</span><span class="content-style-f7959b763e465ff2">get</span><span class="content-style-713f8bdf412bc6f7">() };</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    // Update the new cell</span></span>
+<span class="line"><span class="content-style-692e09d8ab1581e0">    // ...</span></span>
+<span class="line"></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">    $activeCell.</span><span class="content-style-f7959b763e465ff2">set</span><span class="content-style-713f8bdf412bc6f7">(newCell);</span></span>
+<span class="line"><span class="content-style-713f8bdf412bc6f7">};</span></span></code></pre>
+<p>Of course this is a really simple example, but it is exciting to see what is possible with nanostores. Note that we did not have to use any library specific code (e.g. some provider/context) to make this work. We defined our state (the <code>atom</code>), and we used it with the <code>useStore</code> from the respective library integration. This also means that the store can be used anywhere in an application, not just in components, since you can access it directly and get the current state and/or add a listener to be notified on updates. The library also supports async tasks among other things, check their <a href="https://github.com/nanostores/nanostores" rel="nofollow" target="_blank">repository</a> for more information.</p>
+<p>Some other use cases that come to mind are:</p>
+<ul>
+<li>A shared global store can act as a single source of truth to enable easier migrations between different frameworks, so the migration can be done incrementally.</li>
+<li>Enable easier state sharing between micro-frontends.</li>
+</ul>
+<p>All in all, this seems a cool way to manage state, and I am excited to experiment more with it and see how it scales and what patterns emerge.</p>
+<p>Thank you for reading.</p>

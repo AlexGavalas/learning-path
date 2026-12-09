@@ -1,0 +1,20 @@
+opam-version: "2.0"
+synopsis: "Learning Path: server-rendered OCaml and Dream proof of concept"
+maintainer: "Learning Path"
+authors: "Learning Path"
+build: [["dune" "build" "-p" name "-j" jobs]]
+depends: [
+  "ocaml" {= "5.5.2"}
+  "dune" {= "3.25.0"}
+  "dream" {= "1.0.0"}
+  "yojson" {= "3.0.0"}
+  "uri" {= "4.4.0"}
+  "digestif" {= "1.4.2"}
+  "cmarkit" {= "0.4.0"}
+  "yaml" {= "3.2.0"}
+  "ochre" {= "1.1.0"}
+  "lambdasoup" {= "1.1.1"}
+  "uutf" {= "1.0.4"}
+  "uucp" {= "18.0.0"}
+  "sqlite3" {= "5.4.2"}
+]

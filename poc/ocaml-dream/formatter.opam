@@ -1,0 +1,8 @@
+opam-version: "2.0"
+synopsis: "Pinned native formatter for Learning Path"
+maintainer: "Learning Path"
+authors: "Learning Path"
+depends: [
+  "ocaml" {= "5.5.2"}
+  "ocamlformat" {= "0.30.0"}
+]
