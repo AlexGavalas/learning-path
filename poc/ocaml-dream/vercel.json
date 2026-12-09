@@ -1,4 +1,21 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "framework": "container"
+    "framework": "container",
+    "git": {
+        "deploymentEnabled": {
+            "**": false,
+            "feat/rewrite-ocaml": true
+        }
+    },
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow"
+                }
+            ]
+        }
+    ]
 }
