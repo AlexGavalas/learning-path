@@ -260,7 +260,15 @@ let preview () =
     || Sys.getenv_opt "DREAM_ENV" = Some "production"
   then failwith "Draft preview is local-only";
   build ~check:false ~preview:true;
-  run "docker" [ "build"; "--tag"; "learning-path-dream-preview"; "poc/ocaml-dream" ];
+  run "docker"
+    [
+      "build";
+      "--file";
+      "poc/ocaml-dream/Dockerfile.build";
+      "--tag";
+      "learning-path-dream-preview";
+      "poc/ocaml-dream";
+    ];
   print_endline "Local draft preview: http://localhost:8081 (Ctrl-C to stop)";
   run "docker"
     [

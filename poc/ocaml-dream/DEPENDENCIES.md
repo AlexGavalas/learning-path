@@ -50,7 +50,7 @@ Only the fixed local repository snapshot is refreshed into opam's metadata cache
    [opam releases](https://github.com/ocaml/opam/releases),
    [opam packages](https://opam.ocaml.org/packages/), and image manifests.
 2. Change direct pins in the four `.opam` files as needed. Update matching
-   compiler/opam/image/repository references in **both** `Dockerfile` and
+   compiler/opam/image/repository references in **both** `Dockerfile.build` and
    `Dockerfile.resolve`, and the date in `configure-apt.sh` when refreshing OS packages.
 3. Run `bash poc/ocaml-dream/update-locks.sh`. It resolves inside an isolated
    container and replaces the four lockfiles. Review the complete lock diff.

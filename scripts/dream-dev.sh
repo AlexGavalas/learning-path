@@ -21,7 +21,7 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 while true; do
-    docker build --target development --tag "$image" "$repo_root/poc/ocaml-dream"
+    docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target development --tag "$image" "$repo_root/poc/ocaml-dream"
     status=0
     docker run --rm --init --read-only --name "$container" --cidfile "$cidfile" \
         --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,nosuid,size=256m \

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 project="$(cd "$(dirname "$0")" && pwd)"
-# Update the immutable image/repository references in Dockerfile and
+# Update the immutable image/repository references in Dockerfile.build and
 # Dockerfile.resolve deliberately before resolving a newer dependency set.
 docker build -f "$project/Dockerfile.resolve" -t learning-path-dream-resolved "$project"
 lock_directory="$(mktemp -d)"

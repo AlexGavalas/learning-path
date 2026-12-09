@@ -22,13 +22,13 @@ for index in 0 1; do
         exit 1
     fi
 done
-replacement="$(mktemp "$project/Dockerfile.pin.XXXXXX")"
+replacement="$(mktemp "$project/Dockerfile.build.pin.XXXXXX")"
 trap 'rm -f "$replacement"' EXIT
 sed -E \
     -e "s|^ARG SERVER_TOOLCHAIN=.*|ARG SERVER_TOOLCHAIN=$1|" \
     -e "s|^ARG SERVER_RUNTIME=.*|ARG SERVER_RUNTIME=$2|" \
-    "$project/Dockerfile" > "$replacement"
+    "$project/Dockerfile.build" > "$replacement"
 # Preserve ordinary source-file permissions instead of mktemp's private mode.
 chmod 644 "$replacement"
-mv "$replacement" "$project/Dockerfile"
+mv "$replacement" "$project/Dockerfile.build"
 printf 'Pinned verified toolchain images for %s\n' "$expected"

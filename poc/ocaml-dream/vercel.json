@@ -17,5 +17,6 @@
                 }
             ]
         }
-    ]
+    ],
+    "ignoreCommand": "bash deployment-ready.sh"
 }

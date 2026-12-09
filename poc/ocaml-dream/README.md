@@ -10,7 +10,7 @@ Dream development, builds, compiler/browser tests, formatting and commit-message
 
 ```sh
 bash scripts/dream.sh build
-docker build -t learning-path-dream-poc poc/ocaml-dream
+docker build -f poc/ocaml-dream/Dockerfile.build -t learning-path-dream-poc poc/ocaml-dream
 docker run --rm --name learning-path-dream-poc -p 127.0.0.1:8080:8080 learning-path-dream-poc
 ```
 
@@ -46,7 +46,7 @@ The supervisor hashes watched files every 250 ms and debounces saves for 300 ms.
 - Content changes rebuild HTML, metadata, heading URLs, code styles and the bundled SQLite search index.
 - Root `public/` changes and Dream's local styles/fonts rebuild the asset tree. Deleted assets stay deleted.
 - OCaml sources, interfaces, Dune files and grammar/theme data use an incremental Dune build before rebuilding artifacts. Unchanged OCaml targets are reused.
-- Supervisor changes recompile and re-execute the watcher. Changes to the opam manifest, Dockerfile or compiler patches request an automatic toolchain-container rebuild, which can take longer and may require network access.
+- Supervisor changes recompile and re-execute the watcher. Changes to the opam manifest, `Dockerfile.build` or compiler patches request an automatic toolchain-container rebuild, which can take longer and may require network access.
 
 Dream caches content and assets at startup, so a successful build restarts the server. Each build uses a fresh generation in `.dev/port-<port>/generation-*/`; drafts live in that generation's `.preview/` subdirectory. Production artifacts, the standalone `.preview/` artifacts, authored content, timestamps and Git staging are untouched. The current server keeps serving during compilation, and invalid content/OCaml leaves the last working server running. The supervisor checks the new server's HTTP readiness and restores the previous immutable binary and artifacts if startup fails. Sources changed during a build are rebuilt again before activation. Old/failed generations are cleaned up; only the incremental compiler cache persists after shutdown.
 
@@ -89,7 +89,7 @@ The runtime has been compiled and exercised locally with OCaml 5.5.2, Dream 1.0.
 
 ## Deployment build performance
 
-Production builds compile only the HTTP server with a separate dependency lock. CI retains full native tests and uses persistent Docker caches. A verified prebuilt-image path can remove dependency installation from Vercel deployments entirely; see [deployment builds and activation](DEPLOYMENT_BUILDS.md).
+Vercel deployments use only a pinned compiled server plus current content/assets. Server compilation happens in CI when server inputs change; the native toolchain is isolated in `Dockerfile.build`. See [content-only deployments and first image publication](DEPLOYMENT_BUILDS.md).
 
 ## Locked toolchain
 
@@ -164,9 +164,9 @@ Content updates require a new build/deployment. This database is a reproducible 
 
 ## Vercel deployment candidate
 
-Vercel documents a [Container Runtime](https://vercel.com/docs/functions/runtimes/container), currently in beta on all plans. The POC includes its own `vercel.json` using the `container` framework and a multistage Dockerfile with an unprivileged runtime user. It runs an HTTP server rather than relying on a custom OCaml function runtime.
+Vercel documents a [Container Runtime](https://vercel.com/docs/functions/runtimes/container), currently in beta on all plans. The POC includes its own `vercel.json` using the `container` framework and a packaging-only Dockerfile using an unprivileged compiled-server image. It runs an HTTP server rather than relying on a custom OCaml function runtime.
 
-For a future preview, create a **separate Vercel project** rooted at `poc/ocaml-dream`. Do not change the existing Astro project's root or framework. Configure:
+Create a **separate Vercel project** rooted at `poc/ocaml-dream`. Complete the [first compiled-server publication](DEPLOYMENT_BUILDS.md) before deploying; the freshness guard skips unconfigured deployments. Do not change the existing Astro project's root or framework. Configure:
 
 - `PORT=8080`, because Vercel's default container port is 80.
 - `VERCEL=1` if Vercel does not inject it into the container.

@@ -14,8 +14,8 @@ cleanup() {
 }
 mkdir -p test-results
 bash scripts/dream-artifacts.sh build
-docker build --target runtime --tag "$app_image" poc/ocaml-dream
-docker build --target browser-tests --platform linux/arm64 --tag learning-path-dream-browser-tests poc/ocaml-dream
+docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target runtime --tag "$app_image" poc/ocaml-dream
+docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target browser-tests --platform linux/arm64 --tag learning-path-dream-browser-tests poc/ocaml-dream
 trap cleanup EXIT
 docker run --detach --rm --read-only --name "$container_name" "$app_image" >/dev/null
 docker run --rm --init --ipc=host --ulimit core=0 --platform linux/arm64 \

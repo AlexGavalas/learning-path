@@ -4,14 +4,14 @@ on:
     push:
         branches: [master, feat/rewrite-ocaml]
         paths:
-            - 'poc/ocaml-dream/Dockerfile'
+            - 'poc/ocaml-dream/Dockerfile.build'
             - 'poc/ocaml-dream/configure-apt.sh'
             - 'poc/ocaml-dream/learning_path_server.opam*'
             - 'poc/ocaml-dream/toolchain-fingerprint.sh'
             - '.github/workflows/dream-toolchain.yml'
     pull_request:
         paths:
-            - 'poc/ocaml-dream/Dockerfile'
+            - 'poc/ocaml-dream/Dockerfile.build'
             - 'poc/ocaml-dream/configure-apt.sh'
             - 'poc/ocaml-dream/learning_path_server.opam*'
             - 'poc/ocaml-dream/toolchain-fingerprint.sh'
@@ -54,6 +54,7 @@ jobs:
               uses: docker/build-push-action@v7.4.0
               with:
                   context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
                   target: server-dependencies
                   platforms: linux/amd64,linux/arm64
                   build-args: TOOLCHAIN_FINGERPRINT=${{ steps.inputs.outputs.fingerprint }}
@@ -63,6 +64,7 @@ jobs:
               uses: docker/build-push-action@v7.4.0
               with:
                   context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
                   target: runtime-base
                   platforms: linux/amd64,linux/arm64
                   build-args: TOOLCHAIN_FINGERPRINT=${{ steps.inputs.outputs.fingerprint }}
@@ -72,6 +74,7 @@ jobs:
               uses: docker/build-push-action@v7.4.0
               with:
                   context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
                   target: runtime
                   platforms: linux/amd64,linux/arm64
                   build-args: |
@@ -96,6 +99,7 @@ jobs:
               uses: docker/build-push-action@v7.4.0
               with:
                   context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
                   target: server-dependencies
                   platforms: linux/amd64,linux/arm64
                   push: true
@@ -109,6 +113,7 @@ jobs:
               uses: docker/build-push-action@v7.4.0
               with:
                   context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
                   target: runtime-base
                   platforms: linux/amd64,linux/arm64
                   push: true

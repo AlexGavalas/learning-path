@@ -1,83 +1,112 @@
-# Faster deployment builds
+# Content-only deployments
 
-A normal Docker/Vercel build now installs the server-only lock (132 packages,
-versus 145 for the full native tools), then builds `main.exe` from its six source
-modules. It does not install the Markdown compiler, YAML/Oniguruma bindings,
-Unicode tables or patched Ochre, copy grammar data, build publication/dev tools,
-or run unit tests. The existing CI/native tooling targets still run those checks.
-Content and public assets remain the final image layers, so a content-only update
-can reuse the complete server binary when Docker layers are available.
+Vercel's default `Dockerfile` contains only an immutable compiled-server image
+reference followed by `COPY content` and `COPY public`. No package installation,
+compiler, tests, network setup or build commands run in that Dockerfile.
+`Dockerfile.dockerignore` restricts its build context to those two directories.
+This removes the expensive work from ordinary content/asset deployments rather
+than relying on Vercel to preserve a compiler-layer cache.
 
-## Persistent CI caches
-
-`dream-visual.yml` restores/exports BuildKit GitHub Actions caches (`mode=max`)
-for the native tools, browser tools, formatter and server dependencies. Native
-Docker scripts use the same selected builder; it automatically loads built
-images so existing `docker run` commands keep working. CI cache storage is
-independent of Vercel's cache and does not guarantee Vercel layer reuse.
-
-## Prebuilt server toolchain and runtime libraries
-
-`dream-toolchain.yml` builds the server dependency and runtime-base images on
-AMD64 and ARM64, using separate persistent GitHub Actions caches. It also compiles
-the production image for both architectures before allowing publication.
-It only triggers for toolchain inputs, not normal content or OCaml-source edits.
-The ordinary Dream CI workflow remains responsible for unit and browser tests.
-
-Registry publication is opt-in. No images are published by PR builds. Either:
-
-- Set the repository Actions variable `DREAM_PUBLISH_TOOLCHAIN=true` and push a
-  toolchain change on `feat/rewrite-ocaml` or `master`; or
-- Run **Dream server toolchain images** with `publish=true` via workflow dispatch
-  once that workflow is available on the repository's default branch.
-
-The job uses `GITHUB_TOKEN` with package-write permission, with no new PAT or
-Vercel secret. It publishes these packages under the repository owner's GHCR:
-
-- `ghcr.io/alexgavalas/learning-path-dream-server-toolchain`
-- `ghcr.io/alexgavalas/learning-path-dream-runtime-base`
-
-Tags identify a SHA-256 hash of the Dockerfile (with image-reference defaults
-normalized), server manifests/lock, OS snapshot configuration and fingerprint
-helper. A label and file inside each image record that hash; labels also identify
-the image's server/runtime role. Source code, content, assets and secrets are not
-included in these reusable images.
-
-After the first successful publication:
-
-1. Set both GHCR packages to **public**, allowing Vercel to pull them without
-   registry credentials. This is a package setting, not a source-repository change.
-2. Download `dream-toolchain-pins` from the workflow run. It contains the exact
-   `bash poc/ocaml-dream/pin-toolchain.sh ...` command with both published digests.
-3. Run that command locally. It pulls both images, checks their role and input
-   fingerprint, then updates only the two `ARG` defaults in `Dockerfile`.
-4. Review and commit the Dockerfile change, then deploy the branch on Vercel.
-
-The references must include `@sha256:...`; mutable tags are rejected. Image
-pinning does not change the input fingerprint. Deployment builds independently
-verify the embedded fingerprints, so changing a lock or toolchain input without
-refreshing its published images fails rather than silently using stale packages.
-
-Once pinned, the deployment graph pulls the two images, compiles only the server,
-and packages current committed content/assets. It skips opam initialization,
-repository synchronization, dependency compilation and apt installs entirely.
-The initial publication still performs that work once; pulls and application
-compilation remain, so actual Vercel build times must be measured after activation.
-
-Before publication, the Dockerfile defaults to local stages and works without
-GHCR. To temporarily bootstrap locally after changing toolchain inputs:
+The full, locked native toolchain lives in `Dockerfile.build`. Local development,
+content compilation, tests and image-building CI explicitly select that file.
+For example:
 
 ```sh
-docker build \
-    --build-arg SERVER_TOOLCHAIN=server-dependencies \
-    --build-arg SERVER_RUNTIME=runtime-base \
-    --target runtime -t learning-path-dream-poc poc/ocaml-dream
+bash scripts/dream.sh build
+docker build -f poc/ocaml-dream/Dockerfile.build --target runtime \
+    -t learning-path-dream-poc poc/ocaml-dream
 ```
 
-Refresh server locks with `update-locks.sh` alongside the existing compiler,
-browser and formatter locks. Existing local development and content compilation
-continue using the full toolchain, independently of server-image publication.
+## What causes compilation
 
-When adding a server module or library, keep `server.dune`, its explicit source
-`COPY` in `Dockerfile`, and `learning_path_server.opam` in sync. The production
-build and browser suites exercise that independent deployment definition.
+`server-fingerprint.sh` hashes the six server modules, Dune definition, locked
+server dependencies, compiler/runtime Dockerfile, OS snapshot configuration and
+pinning logic. It excludes content, assets and the generated image pin.
+
+| Change | Deployment behavior |
+| --- | --- |
+| Content, styles, fonts, images or bundled SQLite | Reuse the compiled server; copy updated artifacts |
+| Server code, dependencies or runtime configuration | CI builds a new server image, then updates its digest pin |
+| Pin update from CI | Vercel packages the current content against the new compiled image |
+
+The reusable `server-runtime` image contains the server binary and runtime
+libraries. It contains no articles, database, assets, secrets, Node or build tools.
+Both AMD64 and ARM64 images are built; only the small runtime image is pulled
+for content deployments.
+
+## One-time registry setup
+
+The **Dream compiled server image** workflow supports public GHCR publication.
+It uses the repository's `GITHUB_TOKEN`, without a new PAT or Vercel secret.
+Publication requires an explicit opt-in:
+
+1. Set the repository Actions variable `DREAM_PUBLISH_SERVER_IMAGE=true`.
+2. Push server changes on `feat/rewrite-ocaml` or `master`. Alternatively run the
+   workflow with `publish=true` after it exists on the default branch.
+3. After the first publication, make the GHCR package
+   `ghcr.io/alexgavalas/learning-path-dream-server` **public**.
+4. Rerun that workflow. It checks anonymous pull access before updating the
+   deployment pin, so Vercel never needs GHCR credentials.
+
+PR builds validate but never publish images or update Git. The workflow compiles
+both architectures, packages the native image with current content, and checks
+SSR, search, HTTP headers and CSRF-protected forms before publication.
+
+On an approved publication, the pin job fetches the latest branch, verifies the
+built image still matches its server inputs, and commits only `Dockerfile` and
+`server-image.lock`. Concurrent content edits are preserved; newer server inputs
+supersede an older image. A racing push is retried without force-pushing. The
+source commit author is retained, with the Actions bot recorded as committer,
+so Vercel can associate the commit with the same deployment-authorized user.
+Protected branches may require applying the generated pin through the normal PR
+process instead. The workflow artifact contains the manual command:
+
+```sh
+bash poc/ocaml-dream/server-image.sh pin ghcr.io/OWNER/IMAGE@sha256:DIGEST
+```
+
+The helper validates the immutable reference, image role and current-source
+fingerprint before updating either tracked pin file. It also accepts VCR image
+references if publication is configured there separately.
+
+## Deployment freshness and first bootstrap
+
+`vercel.json` runs `deployment-ready.sh` as its ignored-build command. A current
+pin returns Vercel's "continue build" exit code. Missing/stale pins skip the
+Git deployment while CI prepares the right image. This keeps the previous
+successful deployment available, avoids serving stale server code, and prevents
+falling back to another full compiler build.
+
+The initial `Dockerfile` is deliberately a bootstrap marker until the first
+publication. A forced build before pinning fails immediately; it never compiles
+dependencies. After the first pin, ordinary content changes need no manual image
+publication or pin update.
+
+The ignore step reads local source fingerprints only. It does not pull an image,
+run Docker, invoke OCaml, or contact the registry. Package installation and
+compiler work happen only in the image-building workflow. Source builds in CI
+use persistent GitHub Actions Docker caches for incremental compilation.
+
+Actual Vercel deployment overhead still includes cloning, pulling the small
+runtime image, packaging and activation. Measure that after the first real image
+is pinned; a roughly 30-second target is not a guaranteed provider SLA.
+
+## Verification
+
+```sh
+bash poc/ocaml-dream/test-server-image.sh
+# After building a content-free image with SERVER_FINGERPRINT:
+bash poc/ocaml-dream/test-compiled-server.sh LOCAL_SERVER_IMAGE
+```
+
+The first test covers bootstrap behavior, digest/role validation, source and
+lock freshness, content-only reuse and packaging tamper detection in an isolated
+fixture. The second packages an actual compiled image using only the two COPY
+instructions, verifies no content or build tools were baked into its base, and
+runs the HTTP/form suite against the resulting read-only container.
+
+The older `dream-toolchain.yml` workflow and `pin-toolchain.sh` remain optional
+for accelerating full source builds. They update `Dockerfile.build`, not Vercel's
+packaging-only Dockerfile. The regular Dream CI workflow retains compiler,
+development, visual and preview tests. No approved screenshot is refreshed by
+these build workflows.

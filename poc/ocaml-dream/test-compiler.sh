@@ -15,7 +15,7 @@ for name,digest in manifest['files'].items():
     assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, f'Compiler fixture changed: {name}'
 print('Verified frozen compiler reference provenance')
 PY
-docker build --target tooling --tag learning-path-dream-compiler-tests poc/ocaml-dream
+docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target tooling --tag learning-path-dream-compiler-tests poc/ocaml-dream
 for mode in published preview; do
     flags=(--root /repo --source-dir /repo/poc/ocaml-dream/test-fixtures/compiler/source)
     suffix=""

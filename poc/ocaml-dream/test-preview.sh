@@ -10,8 +10,8 @@ cleanup() {
 }
 # Preview generation is deliberately separate from production artifacts.
 bash scripts/dream-artifacts.sh build poc/ocaml-dream/.preview
-docker build --target runtime --tag learning-path-dream-preview-tests poc/ocaml-dream
-docker build --target browser-tests --platform linux/arm64 --tag learning-path-dream-browser-tests poc/ocaml-dream
+docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target runtime --tag learning-path-dream-preview-tests poc/ocaml-dream
+docker build -f "$repo_root/poc/ocaml-dream/Dockerfile.build" --target browser-tests --platform linux/arm64 --tag learning-path-dream-browser-tests poc/ocaml-dream
 trap cleanup EXIT
 # Verify the guard before starting an isolated local preview instance.
 if docker run --rm --env DREAM_PREVIEW=1 --env VERCEL=1 learning-path-dream-preview-tests > test-results/dream-preview-production-guard.log 2>&1; then

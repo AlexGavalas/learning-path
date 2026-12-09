@@ -35,7 +35,7 @@ def wait_for(callback, label, timeout=60):
 
 def main():
     (ROOT / 'test-results').mkdir(exist_ok=True)
-    command('docker', 'build', '--target', 'development', '--tag', IMAGE, str(ROOT / 'poc/ocaml-dream'))
+    command('docker', 'build', '--file', str(ROOT / 'poc/ocaml-dream/Dockerfile.build'), '--target', 'development', '--tag', IMAGE, str(ROOT / 'poc/ocaml-dream'))
     with tempfile.TemporaryDirectory(prefix='dream-dev-', dir=ROOT / 'test-results') as temporary:
         fixture = Path(temporary)
         project = fixture / 'poc/ocaml-dream'

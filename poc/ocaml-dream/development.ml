@@ -19,7 +19,7 @@ let classify path =
            "learning_path_poc.opam";
            "learning_path_poc.opam.locked";
            "configure-apt.sh";
-           "Dockerfile";
+           "Dockerfile.build";
          ])
     || starts (local ^ "compiler-patches/") path
   then Some Toolchain

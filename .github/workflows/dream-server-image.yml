@@ -1,0 +1,217 @@
+name: Dream compiled server image
+
+on:
+    push:
+        branches: [master, feat/rewrite-ocaml]
+        paths:
+            - 'poc/ocaml-dream/Dockerfile.build'
+            - 'poc/ocaml-dream/configure-apt.sh'
+            - 'poc/ocaml-dream/learning_path_server.opam*'
+            - 'poc/ocaml-dream/toolchain-fingerprint.sh'
+            - 'poc/ocaml-dream/server-fingerprint.sh'
+            - 'poc/ocaml-dream/server-image.sh'
+            - 'poc/ocaml-dream/test-server-image.sh'
+            - 'poc/ocaml-dream/test-compiled-server.sh'
+            - 'poc/ocaml-dream/server.dune'
+            - 'poc/ocaml-dream/dune-project'
+            - 'poc/ocaml-dream/main.ml'
+            - 'poc/ocaml-dream/content.ml'
+            - 'poc/ocaml-dream/site.ml'
+            - 'poc/ocaml-dream/assets.ml'
+            - 'poc/ocaml-dream/search.ml'
+            - 'poc/ocaml-dream/settings.ml'
+            - '.github/workflows/dream-server-image.yml'
+    pull_request:
+        paths:
+            - 'poc/ocaml-dream/Dockerfile.build'
+            - 'poc/ocaml-dream/configure-apt.sh'
+            - 'poc/ocaml-dream/learning_path_server.opam*'
+            - 'poc/ocaml-dream/toolchain-fingerprint.sh'
+            - 'poc/ocaml-dream/server-fingerprint.sh'
+            - 'poc/ocaml-dream/server-image.sh'
+            - 'poc/ocaml-dream/test-server-image.sh'
+            - 'poc/ocaml-dream/test-compiled-server.sh'
+            - 'poc/ocaml-dream/server.dune'
+            - 'poc/ocaml-dream/dune-project'
+            - 'poc/ocaml-dream/main.ml'
+            - 'poc/ocaml-dream/content.ml'
+            - 'poc/ocaml-dream/site.ml'
+            - 'poc/ocaml-dream/assets.ml'
+            - 'poc/ocaml-dream/search.ml'
+            - 'poc/ocaml-dream/settings.ml'
+            - '.github/workflows/dream-server-image.yml'
+    workflow_dispatch:
+        inputs:
+            publish:
+                description: Publish the content-free server image to GHCR and update its deployment pin
+                type: boolean
+                default: false
+
+concurrency:
+    group: dream-server-image-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 45
+        permissions:
+            contents: read
+            packages: write
+        env:
+            PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && vars.DREAM_PUBLISH_SERVER_IMAGE == 'true') }}
+        outputs:
+            image: ${{ steps.pins.outputs.image }}
+            fingerprint: ${{ steps.inputs.outputs.fingerprint }}
+            public: ${{ steps.public.outputs.public }}
+        steps:
+            - uses: actions/checkout@v7
+            - name: Verify deployment freshness guards
+              run: bash poc/ocaml-dream/test-server-image.sh
+            - uses: docker/setup-qemu-action@v4.4.0
+            - uses: docker/setup-buildx-action@v4.4.1
+            - name: Identify the compiled server inputs
+              id: inputs
+              env:
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  echo "fingerprint=$(bash poc/ocaml-dream/server-fingerprint.sh)" >> "$GITHUB_OUTPUT"
+                  echo "image=ghcr.io/${REPOSITORY,,}-dream-server" >> "$GITHUB_OUTPUT"
+            - name: Build the content-free server on both architectures
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
+                  target: server-runtime
+                  platforms: linux/amd64,linux/arm64
+                  outputs: type=cacheonly
+                  build-args: |
+                      SERVER_TOOLCHAIN=server-dependencies
+                      SERVER_RUNTIME=runtime-base
+                      SERVER_FINGERPRINT=${{ steps.inputs.outputs.fingerprint }}
+                  cache-from: |
+                      type=gha,scope=dream-toolchain-server
+                      type=gha,scope=dream-toolchain-runtime
+                      type=gha,scope=dream-server-image
+                  cache-to: type=gha,scope=dream-server-image,mode=max
+            - name: Load the native server for packaging tests
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
+                  target: server-runtime
+                  platforms: linux/amd64
+                  load: true
+                  tags: learning-path-compiled-server-ci
+                  build-args: |
+                      SERVER_TOOLCHAIN=server-dependencies
+                      SERVER_RUNTIME=runtime-base
+                      SERVER_FINGERPRINT=${{ steps.inputs.outputs.fingerprint }}
+                  cache-from: type=gha,scope=dream-server-image
+            - name: Verify packaging-only deployment and HTTP forms
+              run: bash poc/ocaml-dream/test-compiled-server.sh learning-path-compiled-server-ci
+            - name: Authenticate for opted-in publication
+              if: env.PUBLISH == 'true'
+              uses: docker/login-action@v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+            - name: Publish the verified compiled server
+              if: env.PUBLISH == 'true'
+              id: publish
+              uses: docker/build-push-action@v7.4.0
+              with:
+                  context: poc/ocaml-dream
+                  file: poc/ocaml-dream/Dockerfile.build
+                  target: server-runtime
+                  platforms: linux/amd64,linux/arm64
+                  push: true
+                  tags: ${{ steps.inputs.outputs.image }}:${{ steps.inputs.outputs.fingerprint }}
+                  build-args: |
+                      SERVER_TOOLCHAIN=server-dependencies
+                      SERVER_RUNTIME=runtime-base
+                      SERVER_FINGERPRINT=${{ steps.inputs.outputs.fingerprint }}
+                  labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+                  cache-from: type=gha,scope=dream-server-image
+            - name: Record the immutable image reference
+              if: env.PUBLISH == 'true'
+              id: pins
+              env:
+                  IMAGE: ${{ steps.inputs.outputs.image }}@${{ steps.publish.outputs.digest }}
+              run: |
+                  echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+                  printf 'bash poc/ocaml-dream/server-image.sh pin %s\n' "$IMAGE" > compiled-server-pin.txt
+                  cat compiled-server-pin.txt >> "$GITHUB_STEP_SUMMARY"
+            - name: Verify anonymous pull access before updating Vercel
+              if: env.PUBLISH == 'true'
+              id: public
+              env:
+                  IMAGE: ${{ steps.pins.outputs.image }}
+              run: |
+                  python3 - <<'PY'
+                  import json, os, urllib.parse, urllib.request
+                  repository, digest = os.environ['IMAGE'].removeprefix('ghcr.io/').split('@')
+                  public = False
+                  try:
+                      query = urllib.parse.urlencode({'service': 'ghcr.io', 'scope': f'repository:{repository}:pull'})
+                      with urllib.request.urlopen('https://ghcr.io/token?' + query, timeout=30) as response:
+                          token = json.load(response)['token']
+                      request = urllib.request.Request(
+                          f'https://ghcr.io/v2/{repository}/manifests/{digest}', method='HEAD',
+                          headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.oci.image.index.v1+json'})
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          public = response.status == 200 and response.headers.get('Docker-Content-Digest') == digest
+                  except (OSError, ValueError, KeyError):
+                      pass
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                      print('public=' + str(public).lower(), file=output)
+                  if not public:
+                      print('::warning::Image published but not anonymously pullable. Set the GHCR package to public and rerun this workflow. The deployment pin has not changed.')
+                  PY
+            - uses: actions/upload-artifact@v7
+              if: env.PUBLISH == 'true'
+              with:
+                  name: compiled-server-pin
+                  path: compiled-server-pin.txt
+
+    pin:
+        needs: build
+        if: needs.build.outputs.public == 'true'
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.ref_name }}
+            - name: Pin the image without overwriting newer source or content
+              env:
+                  IMAGE: ${{ needs.build.outputs.image }}
+                  FINGERPRINT: ${{ needs.build.outputs.fingerprint }}
+                  BRANCH: ${{ github.ref_name }}
+                  SOURCE_REV: ${{ github.sha }}
+              run: |
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  git fetch origin "$SOURCE_REV"
+                  source_author="$(git show -s --format='%an <%ae>' "$SOURCE_REV")"
+                  for attempt in 1 2 3; do
+                      git fetch origin "$BRANCH"
+                      git checkout -B compiled-server-pin FETCH_HEAD
+                      if [ "$(bash poc/ocaml-dream/server-fingerprint.sh)" != "$FINGERPRINT" ]; then
+                          echo 'Newer server inputs superseded this build; no pin was changed.'
+                          exit 0
+                      fi
+                      bash poc/ocaml-dream/server-image.sh pin "$IMAGE"
+                      git add poc/ocaml-dream/Dockerfile poc/ocaml-dream/server-image.lock
+                      if git diff --cached --quiet; then exit 0; fi
+                      # Preserve the source author's Vercel association; the committer remains the bot.
+                      git commit --author="$source_author" -m 'chore(deploy): pin compiled server image'
+                      if git push origin "HEAD:$BRANCH"; then exit 0; fi
+                  done
+                  echo 'Branch kept changing; image pin was not pushed.' >&2
+                  exit 1

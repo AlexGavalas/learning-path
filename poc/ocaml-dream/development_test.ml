@@ -21,6 +21,8 @@ let () =
       ("poc/ocaml-dream/compiler-data/monokai.json", Some Development.Code);
       ("poc/ocaml-dream/development.ml", Some Development.Supervisor);
       ("poc/ocaml-dream/learning_path_poc.opam", Some Development.Toolchain);
+      ("poc/ocaml-dream/Dockerfile.build", Some Development.Toolchain);
+      ("poc/ocaml-dream/Dockerfile", None);
       ("poc/ocaml-dream/learning_path_poc.opam.locked", Some Development.Toolchain);
       ("poc/ocaml-dream/configure-apt.sh", Some Development.Toolchain);
       ("poc/ocaml-dream/compiler-patches/fix.patch", Some Development.Toolchain);

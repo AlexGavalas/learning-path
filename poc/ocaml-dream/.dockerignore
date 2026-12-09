@@ -20,3 +20,4 @@
 !server.dune
 !Dockerfile
 !toolchain-fingerprint.sh
+!Dockerfile.build
