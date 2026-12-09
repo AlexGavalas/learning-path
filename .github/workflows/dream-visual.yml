@@ -1,0 +1,42 @@
+name: Dream appearance and no-JavaScript E2E
+
+on:
+    pull_request:
+        branches: [master]
+        paths:
+            - 'poc/ocaml-dream/**'
+            - 'src/content/**'
+            - 'public/**'
+            - 'scripts/dream*.sh'
+            - 'lefthook.yml'
+            - '.mise.toml'
+            - '.github/workflows/dream-visual.yml'
+    workflow_dispatch:
+
+jobs:
+    visual:
+        runs-on: ubuntu-24.04-arm
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v7
+            - run: sudo apt-get update && sudo apt-get install --yes ocaml-nox
+            - name: Check generated content, public assets and SQLite index
+              run: bash scripts/dream.sh check
+            - name: Check native OCaml formatting
+              run: bash scripts/dream.sh check-format
+            - name: Compare native compiler with frozen reference fixtures
+              run: bash poc/ocaml-dream/test-compiler.sh
+            - name: Verify native development watching and recovery
+              run: python3 poc/ocaml-dream/test-development.py
+            - name: Compare screenshots and verify native forms
+              run: bash poc/ocaml-dream/test-visual.sh
+            - name: Verify local draft preview and production guard
+              run: bash poc/ocaml-dream/test-preview.sh
+            - name: Verify all Dream images are Node-free
+              run: bash poc/ocaml-dream/test-no-node.sh
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: dream-visual-failures
+                  path: test-results/
+                  retention-days: 7

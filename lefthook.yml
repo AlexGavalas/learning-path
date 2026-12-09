@@ -1,18 +1,24 @@
 commit-msg:
     commands:
-        commitlint:
-            run: pnpm commitlint --edit {1}
+        conventional_commit:
+            run: bash scripts/dream.sh commit-msg {1}
 
 pre-commit:
-    parallel: true
+    parallel: false
     commands:
         lint:
             glob: '*.ts'
             files: git diff --cached --name-only
             run: pnpm lint {files}
         format:
+            glob: '*.{ts,tsx,astro,mjs,json,css,md,yml,yaml}'
             exclude:
                 - '*.png'
+                - '*.sqlite'
+                - 'src/content/**'
+                - 'public/**'
+                - 'poc/ocaml-dream/**'
+                - '.github/workflows/dream-visual.yml'
             run: pnpm format {staged_files}
         unit_tests:
             glob: '*.ts'
@@ -21,19 +27,15 @@ pre-commit:
         check_types:
             glob: '*.ts'
             run: pnpm check:types
-        update_timestamps:
-            glob: '*.mdx'
-            files: git diff --cached --name-only
-            stage_fixed: true
-            run: |
-                tsx scripts/update-md-timestamps.runner.ts {files}
-                pnpm format {files}
-                cross-env PROD=true pnpm test:e2e --update-snapshots
-                git add e2e/__screenshots__
+        dream_content:
+            run: bash scripts/dream.sh pre-commit
 
 pre-push:
     commands:
-        'sync with database':
+        verify_dream_content:
+            run: bash scripts/dream.sh check
+        # Keep the currently deployed Astro search index current until final cutover.
+        legacy_astro_search:
             glob: '*.mdx'
             run: pnpm sync:db
             env:
