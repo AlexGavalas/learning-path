@@ -11,6 +11,11 @@ export const THEME = {
     LIGHT: 'light',
 };
 
+export const THEME_COLORS = {
+    DARK: 'oklch(0.23 0 0)',
+    LIGHT: 'oklch(0.9 0 0)',
+};
+
 export const LIGHT_IMG_PROPS = {
     alt: 'Moon',
     src: '/moon.svg',

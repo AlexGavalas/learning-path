@@ -3,6 +3,7 @@ import Button from '~components/button/button.astro';
 import {
     DEFAULT_THEME,
     THEME,
+    THEME_COLORS,
     ONE_YEAR,
     DARK_IMG_PROPS,
     LIGHT_IMG_PROPS,
@@ -30,6 +31,7 @@ const attributes = theme === THEME.LIGHT ? LIGHT_IMG_PROPS : DARK_IMG_PROPS;
         LIGHT_IMG_PROPS,
         ONE_YEAR,
         THEME,
+        THEME_COLORS,
     }}
 >
     const getThemeFromCookie = () => {
@@ -66,6 +68,13 @@ const attributes = theme === THEME.LIGHT ? LIGHT_IMG_PROPS : DARK_IMG_PROPS;
         document.documentElement.classList.toggle('dark', theme === THEME.DARK);
 
         document.documentElement.style.setProperty('color-scheme', theme);
+
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute(
+                'content',
+                theme === THEME.DARK ? THEME_COLORS.DARK : THEME_COLORS.LIGHT,
+            );
     };
 
     const getInitialTheme = () =>

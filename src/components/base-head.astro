@@ -1,12 +1,21 @@
 ---
 import '~styles/reset.css';
-import { DESCRIPTION, SITE_URL } from '~constants';
+import {
+    DEFAULT_THEME,
+    DESCRIPTION,
+    SITE_URL,
+    THEME,
+    THEME_COLORS,
+} from '~constants';
 
 interface Props {
     title: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const theme = Astro.cookies.get('theme')?.value ?? DEFAULT_THEME;
+const themeColor =
+    theme === THEME.DARK ? THEME_COLORS.DARK : THEME_COLORS.LIGHT;
 
 const { title } = Astro.props;
 ---
@@ -32,16 +41,15 @@ const { title } = Astro.props;
 <meta property="og:site_name" content={title} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={DESCRIPTION} />
-<meta property="og:image" content="/images/splash.jpg" />
-<meta property="og:url" content={SITE_URL} />
+<meta
+    property="og:image"
+    content={new URL('/images/splash.jpg', SITE_URL).href}
+/>
+<meta property="og:url" content={canonicalURL.href} />
 
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={SITE_URL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={DESCRIPTION} />
-<meta property="twitter:image" content="/images/splash.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 
-<meta name="theme-color" content="var(--color-background)" />
+<meta name="theme-color" content={themeColor} />
 
 <link rel="canonical" href={canonicalURL} />
 
