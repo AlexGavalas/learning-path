@@ -3,6 +3,7 @@ pmOnFail: ignore
 engineStrict: true
 ignoreScripts: true
 sideEffectsCache: false
+shellEmulator: true
 strictPeerDependencies: false
 minimumReleaseAge: 4320
 allowBuilds:

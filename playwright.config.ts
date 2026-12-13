@@ -25,7 +25,8 @@ const config: PlaywrightTestConfig = {
     },
     ...(!IS_CI && {
         webServer: {
-            command: 'cross-env PROD=true pnpm dev',
+            command: 'pnpm dev',
+            env: { PROD: 'true' },
             reuseExistingServer: true,
             url: LOCAL_BASE_URL,
         },

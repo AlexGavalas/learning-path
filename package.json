@@ -10,7 +10,7 @@
     "scripts": {
         "dev": "astro dev",
         "start:server": "node -r dotenv/config ./dist/server/entry.mjs",
-        "build": "cross-env PROD=true astro build",
+        "build": "PROD=true astro build",
         "preview": "pnpm build && astro preview",
         "index:notes": "tsx scripts/index-notes.ts",
         "sync:db": "tsx scripts/sync-to-db.ts",
@@ -34,8 +34,7 @@
         "@astrojs/vercel": "12.0.0",
         "@formkit/tempo": "1.6.0",
         "@libsql/client": "0.18.0",
-        "astro": "7.5.0",
-        "cross-env": "10.1.0"
+        "astro": "7.5.0"
     },
     "devDependencies": {
         "@commitlint/cli": "21.3.0",
